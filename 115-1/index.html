@@ -354,7 +354,9 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font
       <article class="catblock" id="cat-expo">
         <figure><div class="poster p-expo" style="--cw:420px"><span class="meta">Off Campus</span><span class="big">EXPO</span><span class="meta">校外展演</span></div></figure>
         <div class="cb"><span class="eyebrow">Expo</span><h3>校外展演</h3>
-          <p>帶作品走出校園，參與設計展、競賽與產業展覽，和業界與大眾面對面。本學期場次待公告。</p></div>
+          <p>帶作品走出校園，參與設計展、競賽與產業展覽，和業界與大眾面對面。</p>
+          <p><b>渡口之間：臺灣文學數位轉譯計畫成果展</b><br>本系學生作品「無佇咧啊」入選展出｜2026.11.27－12.13｜臺灣文學糧倉</p>
+          <a class="btn primary" style="align-self:flex-start;margin-top:6px" href="expo-1129/">看展覽特刊 →</a></div>
       </article>
       <article class="catblock">
         <figure><img alt="職涯面談海報：與高層對談，給未來的自己一個明確方向" src="img/career-poster.jpg"></figure>
@@ -562,7 +564,8 @@ var EVENTS=[
            {src:"img/ws-1102/w19.jpg", cap:"多肉主題蠟燭"},
            {src:"img/ws-1102/w20.jpg", cap:"海洋系列作品"}]},
   {id:"career-moonshine", cat:"career", short:"夢想動畫", title:"夢想動畫 李走狗 CEO", deadline:"2026-11-19", sub:"416 會議室 · 動畫、視覺特效與影視製作職涯諮詢 · 每人 20–30 分鐘 · 11/19 報名截止",
-   date:"2026-11-25", time:"10:10–12:00", link:"#career", photos:[]}
+   date:"2026-11-25", time:"10:10–12:00", link:"#career", photos:[]},
+  {id:"expo-dukou", cat:"expo", short:"渡口之間", title:"校外展演｜渡口之間：臺灣文學數位轉譯計畫成果展", sub:"本系作品「無佇咧啊」入選 · 臺灣文學糧倉 · 展期 11/27–12/13", date:"2026-11-29", until:"2026-12-13", time:"開幕座談", link:"expo-1129/", photos:[]}
 ];
 var CATS={visit:{n:"校外參訪",c:"#1f9e89"},talk:{n:"校內演講",c:"#7a5af8"},career:{n:"職涯面談",c:"#ff5a36"},
   workshop:{n:"設計工坊",c:"#b8862f"},show:{n:"校內展演",c:"#2a4bd7"},expo:{n:"校外展演",c:"#d6336c"}};
@@ -574,10 +577,11 @@ var CATS={visit:{n:"校外參訪",c:"#1f9e89"},talk:{n:"校內演講",c:"#7a5af8
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function ts(e){return e.date?new Date(e.date+"T00:00:00+08:00").getTime():null;}
   function md(e){var p=e.date.split("-");return +p[1]+"/"+p[2].padStart(2,"0");}
-  function ended(e){var t=ts(e);return e.status==="done"||(t!==null&&now>t+86400000);}
+  function ended(e){var t=e.until?new Date(e.until+"T00:00:00+08:00").getTime():ts(e);return e.status==="done"||(t!==null&&now>t+86400000);}
   function state(e){
     if(ended(e)) return {k:"done",t:"已結束"};
     if(e.status==="closed"||(e.deadline&&now>new Date(e.deadline+"T23:59:59+08:00").getTime())) return {k:"closed",t:e.deadline?"審查中":"報名已結束"};
+    if(e.until) return {k:"open",t:"展出中"};
     if(e.status==="upcoming") return {k:"soon",t:"即將舉辦"};
     if(e.status==="tbd"||!e.date) return {k:"soon",t:"待公告"};
     return {k:"open",t:"報名中"};
