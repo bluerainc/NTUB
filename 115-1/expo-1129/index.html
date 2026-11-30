@@ -228,7 +228,7 @@ footer{border-top:4px double var(--rule);padding-top:10px;display:flex;justify-c
     <div class="kicker">校外展演特刊　EXTRA</div>
     <h1><span>數媒現場：北商特展</span></h1>
     <div class="tag">NTUB Digital Multimedia Design · Exhibition Edition</div>
-    <div class="ear" aria-live="polite"><small>本報閱覽</small><b id="busuanzi_value_page_pv">—</b><small>人次</small></div>
+    <div class="ear" aria-live="polite"><small>本報閱覽</small><b id="readers">—</b><small>人次</small></div>
   </header>
   <div class="dateline">
     <span>中華民國 115 年 11 月 29 日 星期日</span>
@@ -419,6 +419,18 @@ footer{border-top:4px double var(--rule);padding-top:10px;display:flex;justify-c
   if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
 })();
 </script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+/* 閱覽人次：同一個瀏覽器只在第一次開啟時 +1，之後重新整理只讀取數字、不累加 */
+(function(){
+  var el=document.getElementById('readers'); if(!el) return;
+  var API='https://abacus.jasoncameron.dev', NS='ntub-dmd-115-1', KEY='expo-1129', FLAG='ntub-expo-1129-read';
+  var seen=false; try{seen=localStorage.getItem(FLAG)==='1';}catch(e){}
+  var url=API+(seen?'/get/':'/hit/')+NS+'/'+KEY;
+  fetch(url).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){
+    if(typeof d.value==='number'){el.textContent=d.value.toLocaleString('zh-TW');
+      if(!seen){try{localStorage.setItem(FLAG,'1');}catch(e){}}}
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
