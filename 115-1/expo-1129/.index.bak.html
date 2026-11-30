@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>渡口之間｜北商數媒校外展演特刊</title>
+<meta name="description" content="北商大數位多媒體設計系學生作品「無佇咧啊」入選《渡口之間：臺灣文學數位轉譯計畫成果展》，2026.11.27–12.13 於臺灣文學糧倉展出。">
+<meta property="og:title" content="渡口之間｜北商數媒校外展演特刊">
+<meta property="og:description" content="北商數媒學生以手繪動畫轉譯洪愛珠《老派少女購物路線》，作品「無佇咧啊」於臺灣文學糧倉展出。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* 版面：報紙頭版 — 報頭、頭條、多欄內文、側欄數字與資訊框，紙張與油墨兩色加一個報頭紅 */
+:root{
+  --paper:#ecebe5; --paper-2:#e2e0d8; --ink:#16140f; --ink-2:#4a463d; --rule:#16140f; --hair:#b9b5a8; --red:#b3261e;
+  --f-head:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-mast:"Playfair Display","Noto Serif TC",serif;
+  --f-body:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17171a; --paper-2:#202024; --ink:#ebe8df; --ink-2:#b4b0a5; --rule:#ebe8df; --hair:#4a4a50; --red:#e0574d; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.85;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:4px 4px}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sheet{max-width:1120px;margin:0 auto;padding-block:20px 56px}
+.ui{font-family:var(--f-ui)}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-ui);font-size:13px;padding-bottom:10px}
+.topbar a{text-decoration:none;border-bottom:1px solid var(--hair)}
+.topbar a:hover{color:var(--red);border-color:var(--red)}
+
+/* masthead */
+.mast{border-top:4px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 10px;text-align:center}
+.mast .kicker{font-family:var(--f-ui);font-size:13px;letter-spacing:.3em;color:var(--red);font-weight:700}
+.mast h1{margin:4px 0 2px;font-family:var(--f-mast);font-weight:900;font-size:clamp(32px,6.4vw,74px);line-height:1;letter-spacing:.02em}
+.mast h1 span{font-family:var(--f-head);font-weight:900;letter-spacing:.12em}
+.mast .tag{font-family:var(--f-mast);font-style:italic;font-size:18px;color:var(--ink-2)}
+@media (max-width:560px){.mast .tag{font-size:14px}}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;border-bottom:4px double var(--rule);padding:6px 0;font-family:var(--f-ui);font-size:13px}
+.dateline .c{text-align:center;font-weight:700;letter-spacing:.08em}
+.dateline .r{text-align:right}
+
+/* lead */
+.lead{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--rule)}
+.lead > *{padding:22px 0}
+.lead .main{padding-right:28px;border-right:1px solid var(--hair)}
+.lead aside{padding-left:24px}
+.eyebrow{font-family:var(--f-ui);font-size:13px;font-weight:700;color:var(--red);letter-spacing:.12em}
+.headline{font-family:var(--f-head);font-weight:900;font-size:clamp(28px,4.2vw,44px);line-height:1.18;margin:6px 0 12px;text-wrap:balance}
+.headline .nb{display:inline-block}
+.headline q{quotes:"「" "」"}
+.deck{font-family:var(--f-head);font-weight:600;font-size:clamp(18px,2.2vw,22px);line-height:1.6;margin:0 0 14px;color:var(--ink-2);text-wrap:balance}
+.byline{font-family:var(--f-ui);font-size:13px;color:var(--ink-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;margin-bottom:16px}
+
+/* "photo" panel: halftone frame for the work */
+.plate{position:relative;margin:0 0 8px;aspect-ratio:16/8;max-width:100%;border:1px solid var(--rule);background:var(--paper-2);overflow:hidden;margin-bottom:8px}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%}
+.plate .title{position:absolute;left:18px;bottom:14px;right:18px;font-family:var(--f-head);font-weight:900;font-size:clamp(28px,5vw,54px);line-height:1;color:var(--ink)}
+.plate .title small{display:block;font-family:var(--f-ui);font-size:13px;font-weight:500;color:var(--ink-2);margin-top:8px;letter-spacing:.06em}
+.cap{font-family:var(--f-ui);font-size:13px;color:var(--ink-2);margin:0 0 18px}
+
+.cols{column-count:2;column-gap:28px;column-rule:1px solid var(--hair)}
+.cols p{margin:0 0 .9em;text-align:justify}
+.cols p:first-child::first-letter{font-family:var(--f-head);font-weight:900;float:left;font-size:3.3em;line-height:1;padding:4px 8px 0 0;color:var(--red)}
+.credit{break-inside:avoid;border:1px solid var(--rule);padding:10px 12px;font-family:var(--f-ui);font-size:14px;line-height:1.7;margin:0 0 .9em}
+.credit b{display:block;font-size:12px;letter-spacing:.12em;color:var(--red)}
+
+/* aside: numbers + box */
+.numbers{display:flex;flex-direction:column;gap:0;border-top:3px solid var(--rule)}
+.num{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair)}
+.num b{font-family:var(--f-mast);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.num span{font-family:var(--f-ui);font-size:14px;color:var(--ink-2)}
+.box{margin-top:22px;border:2px solid var(--rule);padding:14px 16px;background:var(--paper)}
+.box h3{margin:0 0 8px;font-family:var(--f-ui);font-size:14px;letter-spacing:.2em;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-family:var(--f-ui);font-size:14px;line-height:1.6}
+.box dt{font-weight:700}
+.box dd{margin:0}
+
+/* second band */
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.band article{padding:20px 22px 22px;border-right:1px solid var(--hair);min-width:0}
+.band article:first-child{padding-left:0}
+.band article:last-child{border-right:0;padding-right:0}
+.band h2{font-family:var(--f-head);font-weight:900;font-size:24px;line-height:1.35;margin:4px 0 10px;text-wrap:balance}
+.band p{margin:0 0 .8em;font-size:16px;text-align:justify}
+.pull{font-family:var(--f-head);font-weight:900;font-size:21px;line-height:1.5;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:10px 0 12px}
+.pull cite{display:block;font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:13px;color:var(--ink-2);margin-top:4px}
+
+/* works list */
+.works{padding:20px 0;border-bottom:1px solid var(--rule)}
+.works h2{font-family:var(--f-ui);font-size:14px;letter-spacing:.25em;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.works h2::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.w{padding:4px 16px 4px 0;border-right:1px solid var(--hair);margin-right:16px;min-width:0}
+.w:last-child{border-right:0;margin-right:0}
+.w .school{font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.w h3{font-family:var(--f-head);font-weight:900;font-size:20px;margin:2px 0 4px}
+.w p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.w.ours h3{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* press index */
+.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;padding:20px 0}
+.press h2{grid-column:1/-1;font-family:var(--f-ui);font-size:14px;letter-spacing:.25em;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.press h2::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.press a{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px dotted var(--hair);text-decoration:none;min-width:0}
+.press a:hover .t{color:var(--red)}
+.press .o{font-family:var(--f-ui);font-size:13px;font-weight:700}
+.press .t{font-family:var(--f-head);font-weight:600;font-size:16px;line-height:1.5}
+.press .t small{display:block;font-family:var(--f-ui);font-weight:400;font-size:12px;color:var(--ink-2)}
+
+footer{border-top:4px double var(--rule);padding-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-ui);font-size:12px;color:var(--ink-2)}
+
+
+
+/* five works */
+.five{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.five h2,.talk h2{font-family:var(--f-ui);font-size:14px;letter-spacing:.25em;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.five h2::after,.talk h2::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.f{padding:0 14px;border-left:1px solid var(--hair);min-width:0}
+.f:first-child{padding-left:0;border-left:0}
+.f .no{font-family:var(--f-mast);font-weight:900;font-size:34px;line-height:1;color:var(--red)}
+.f .sty{font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.08em;margin-top:6px}
+.f h3{font-family:var(--f-head);font-weight:900;font-size:21px;line-height:1.3;margin:4px 0 6px}
+.f p{margin:0 0 6px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.f .team{font-family:var(--f-ui);font-size:12.5px;line-height:1.6;color:var(--ink)}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 28px;padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.talk h2{grid-column:1/-1}
+.talk .txt p{margin:0 0 .8em;font-size:16px;text-align:justify}
+.talk .slides{min-width:0}
+.talk .frame{position:relative;aspect-ratio:16/9;max-width:100%;border:2px solid var(--rule);background:var(--paper-2)}
+.talk iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.talk .links{font-family:var(--f-ui);font-size:13px;color:var(--ink-2);margin:8px 0 0;line-height:1.8}
+.mentors{font-family:var(--f-ui);font-size:14px;border:1px solid var(--rule);padding:8px 12px;margin-top:4px}
+.mentors b{color:var(--red)}
+@media (max-width:980px){.fgrid{grid-template-columns:1fr 1fr;gap:18px 0}.f{border-left:0;padding:0 14px 0 0}.talk{grid-template-columns:1fr}.talk .slides{margin-top:12px}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}.f{border-bottom:1px solid var(--hair);padding-bottom:12px}}
+
+/* photo spread */
+.spread{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.spread h2,.reel h2{font-family:var(--f-ui);font-size:14px;letter-spacing:.25em;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.spread h2::after,.reel h2::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgrid figure{margin:0;min-width:0}
+.pgrid figure:first-child{grid-column:1 / span 2;grid-row:1 / span 2}
+.pgrid img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule);filter:grayscale(.15) contrast(1.03)}
+.pgrid figure:first-child img{aspect-ratio:auto;height:calc(100% - 28px);min-height:0}
+.pgrid figure:first-child{padding-bottom:4px}
+.pgrid figcaption{font-family:var(--f-ui);font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.reel{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.reel .frame{position:relative;aspect-ratio:16/9;max-width:100%;border:2px solid var(--rule);background:var(--ink)}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel p{font-family:var(--f-ui);font-size:13px;color:var(--ink-2);margin:8px 0 0}
+@media (max-width:720px){.pgrid{grid-template-columns:1fr}.pgrid figure:first-child{grid-row:auto;grid-column:auto}.pgrid figure:first-child img{aspect-ratio:16/9;height:auto}}
+
+@media (max-width:880px){
+  .lead{grid-template-columns:1fr}
+  .lead .main{padding-right:0;border-right:0;border-bottom:1px solid var(--hair)}
+  .lead aside{padding-left:0}
+  .band{grid-template-columns:1fr}
+  .band article{padding:20px 0;border-right:0;border-bottom:1px solid var(--hair)}
+  .band article:last-child{border-bottom:0}
+  .wgrid{grid-template-columns:1fr 1fr;gap:16px 0}
+  .w:nth-child(2n){border-right:0;margin-right:0}
+  .press{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .plate{aspect-ratio:4/3}
+  .plate .title{font-size:34px}
+  .cols{column-count:1}
+  .dateline{grid-template-columns:1fr;text-align:center}
+  .dateline .r{text-align:center}
+  .wgrid{grid-template-columns:1fr}
+  .w{border-right:0;margin-right:0;border-bottom:1px solid var(--hair);padding-bottom:12px}
+  .press a{grid-template-columns:1fr;gap:2px}
+}
+@media print{body{background:#fff}}
+
+.plate.still{aspect-ratio:auto;background:#000;position:relative}
+.plate.still img{display:block;width:100%;height:auto}
+.plate.still::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+.plate.still .title{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);z-index:1}
+.plate.still .title small{color:#eee}
+.fimg{margin:0 0 10px;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);background:#ddd}
+.fimg img{display:block;width:100%;height:100%;object-fit:cover}
+.fimg.card{background:#111 radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:6px 6px;display:flex;align-items:center;justify-content:center}
+.fimg.card span{color:#f3f1ea;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;line-height:1.25;text-align:center}
+.more{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.more h2{font-family:"Noto Sans TC",sans-serif;font-size:14px;letter-spacing:.25em;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.more h2::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.more .lede{margin:0 0 14px;font-size:14px;color:inherit;opacity:.8}
+.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.m{min-width:0}
+.m .sty{font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--red)}
+.m h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;line-height:1.35;margin:2px 0 4px}
+.m p{margin:0;font-size:14px;line-height:1.7}
+@media (max-width:980px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mgrid{grid-template-columns:1fr}.fimg{aspect-ratio:16/10}}
+@media (max-width:560px){.plate.still .title small{display:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="topbar">
+    <a href="../">← 北商數媒精彩生活｜115-1 活動總覽</a>
+    <span>校外展演 EXPO</span>
+  </div>
+
+  <header class="mast">
+    <div class="kicker">校外展演特刊　EXTRA</div>
+    <h1><span>數媒現場：北商特展</span></h1>
+    <div class="tag">NTUB Digital Multimedia Design · Exhibition Edition</div>
+  </header>
+  <div class="dateline">
+    <span>中華民國 115 年 11 月 29 日 星期日</span>
+    <span class="c">渡口之間 臺灣文學數位轉譯計畫成果展</span>
+    <span class="r">臺北・臺灣文學糧倉</span>
+  </div>
+
+  <section class="lead">
+    <div class="main">
+      <div class="eyebrow">頭版｜北商數媒 5 組入選</div>
+      <h2 class="headline"><span class="nb">走進大稻埕，</span><span class="nb">畫出三代女子的思念</span><br><q>無佇咧啊</q>登上文學糧倉</h2>
+      <p class="deck">從全臺 88 組提案中脫穎而出，北商數媒共 5 組影像作品入選《渡口之間》。「無佇咧啊」以大稻埕實景結合手繪動畫，轉譯洪愛珠《老派少女購物路線》。</p>
+      <div class="byline">【數媒現場 綜合報導】2026.11.29　臺北</div>
+
+      <figure class="plate still">
+        <img src="../img/expo-1129/works/w01-lead.jpg" alt="「無佇咧啊」動畫畫面：手繪的外婆與小女孩出現在大稻埕南北貨店的實景中">
+        <div class="title">無佇咧啊<small>實景 ＋ 2D 手繪動畫｜文本：洪愛珠《老派少女購物路線》</small></div>
+      </figure>
+      <p class="cap">▲「無佇咧啊」作品畫面：手繪的外婆與孫女，走進今日大稻埕的老鋪實景。</p>
+
+      <div class="cols">
+        <p>國立臺灣文學館與國立臺北科技大學合作的「渡口之間：臺灣文學數位轉譯計畫成果展」，11 月 27 日起在臺灣文學糧倉展出，29 日下午舉行開幕記者會暨座談會。本系共有 5 組學生作品入選，與全臺 9 所大學的青年創作者同場亮相，「無佇咧啊」更獲臺文館與中央社點名介紹。</p>
+        <p>創作團隊讀完作家洪愛珠的散文集《老派少女購物路線》後，走進大稻埕的街道實地取景，再以手繪 2D 動畫重新描繪，讓外婆、母親與女兒三代女子的日常、採買與思念，在真實的街景裡重新走過一遍。</p>
+        <div class="credit"><b>創作團隊</b>國立臺北商業大學 數位多媒體設計系<br>鄭丞妤、李佳穎、劉嫣語、余岳蓁、許冬青、陳思伶</div>
+        <p>作品名稱「無佇咧啊」是臺語「已經不在了」。同學讀到最後發現，這條購物路線其實是一條記憶路線：老鋪還在，帶作者走這條路的人卻已不在。團隊以「同一條街，兩個時間」為命題，實景代表當下，手繪動畫代表被畫出來的記憶。</p>
+        <p>臺文館館長陳瑩芳在開幕致詞中強調，這些作品不是「命題作文」，而是同學自主閱讀、選擇最有感受的文本，理解之後再用自己擅長的方式說出下一個故事。</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="numbers" aria-label="展覽數字">
+        <div class="num"><b>16</b><span>所學校參與，從大學延伸到高中職、特教與專科</span></div>
+        <div class="num"><b>1,200+</b><span>名學生投入閱讀與創作</span></div>
+        <div class="num"><b>88</b><span>組來自 9 所大學的創作提案</span></div>
+        <div class="num"><b>35</b><span>組精選作品入展</span></div>
+        <div class="num"><b style="color:var(--red)">5</b><span>組出自北商數媒，五種影像語言</span></div>
+      </div>
+      <div class="box">
+        <h3>觀展資訊</h3>
+        <dl>
+          <dt>展期</dt><dd>2026.11.27－12.13</dd>
+          <dt>時間</dt><dd>10:00－18:00（週一休館）</dd>
+          <dt>地點</dt><dd>臺灣文學糧倉<br>臺北市中正區杭州北路 26 號旁</dd>
+          <dt>主辦</dt><dd>國立臺灣文學館</dd>
+          <dt>策劃</dt><dd>國立臺北科技大學</dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="band">
+    <article>
+      <div class="eyebrow">展覽｜渡口之間</div>
+      <h2>文字與影像的往返，在渡口相遇</h2>
+      <p>計畫主持人、北科大互動設計系教授曹筱玥說明，「渡」有出發與抵達的意思，策展希望把作者的所思所想，連同創作者再次詮釋的理解，一起轉譯給更多觀眾。</p>
+      <p>開幕以舞者與數位影像交織演出揭幕，現場展出曹筱玥以鍾文音《想你到大海》創作的沉浸式作品「複音之海」，以及臺師大教授黃心健以陳列《殘骸書》創作的「回看之身」。</p>
+    </article>
+    <article>
+      <div class="eyebrow">座談｜作家遇見藝術家</div>
+      <h2>文學是各種藝術的根</h2>
+      <div class="pull">「臺灣文學就像大海，能夠包容一切。」<cite>— MEET 數位文化中心館長 Maria Grazia Mattei（影片致詞）</cite></div>
+      <p>座談由北教大台文系翁智琦教授主持。鍾文音提醒同學，文字需要慢慢咀嚼，影像能在瞬間打動人心，但都要從深入閱讀原著開始。陳列則肯定年輕世代用自己的專業重新詮釋歷史。</p>
+    </article>
+    <article>
+      <div class="eyebrow">專欄｜詩人向陽</div>
+      <h2>從平面文本到立體再生</h2>
+      <p>詩人向陽回顧去年詩集《四季》被轉譯成沉浸式投影的經驗，認為轉譯作品既與原作相互呼應，也是一件全新的原創作品。</p>
+      <p>他也特別提到今年的成果涵蓋動態影像、體感互動、AI 圖像與數位繪本，讓閱讀從紙上的文字延伸到視覺、聲音與身體感知，並感謝各校師生的投入。</p>
+    </article>
+  </section>
+
+
+  <section class="five" aria-labelledby="fh">
+    <h2 id="fh">北商數媒入選作品｜五組，五種影像語言</h2>
+    <div class="fgrid">
+      <article class="f"><figure class="fimg"><img src="../img/expo-1129/works/w01.jpg" alt="「無佇咧啊」畫面：手繪女孩站在大稻埕老店前" loading="lazy"></figure><div class="no">01</div><div class="sty">實景 ＋ 2D 動畫</div><h3>無佇咧啊</h3><p>轉譯洪愛珠《老派少女購物路線》。手繪的祖孫三代走進今日大稻埕實景。</p><div class="team">鄭丞妤、李佳穎、劉嫣語、余岳蓁、許冬青、陳思伶</div></article>
+      <article class="f"><figure class="fimg"><img src="../img/expo-1129/works/w02.jpg" alt="「還有一點空間」作品畫面" loading="lazy"></figure><div class="no">02</div><div class="sty">實拍影像</div><h3>還有一點空間</h3><p>以宿舍書桌、教室、拿筆的手等日常場景說故事，用生活質地承接文本。</p><div class="team">李定隆、謝雨曈、黃彥博、蔡育丞、謝昀軒</div></article>
+      <article class="f"><figure class="fimg"><img src="../img/expo-1129/works/w03.jpg" alt="「我和我的T媽媽」作品畫面" loading="lazy"></figure><div class="no">03</div><div class="sty">繪本動畫</div><h3>我和我的T媽媽</h3><p>繪本般的角色與紫藍光影，描繪孩子眼中的母親與家，溫柔畫面下藏著沉重情緒。</p><div class="team">江坤庭、邱紫綾、宋芸瑄、王采涵、孔雅韻</div></article>
+      <article class="f"><figure class="fimg"><img src="../img/expo-1129/works/w04.jpg" alt="「守夜人」光影剪影畫面" loading="lazy"></figure><div class="no">04</div><div class="sty">光影剪影</div><h3>守夜人</h3><p>舊投影機、電視、人群剪影與黏土物件，像一場在牆上放映的記憶，以光影談時間與被留下的名字。</p><div class="team">李元舜、張尹盼、王鬱晴、鄧安喬、葉瑉、劉孟昕</div></article>
+      <article class="f"><figure class="fimg card"><span>下一個<br>天亮</span></figure><div class="no">05</div><div class="sty">線稿動畫</div><h3>下一個天亮</h3><p>黑底字卡串起敘事，搭配線稿與網點質感的漫畫式動畫，讓文字和影像輪流說話。</p><div class="team">陳謹今、江佳玟、楊庭齊、黃珺婕、李育萱、李苡睿、黃羿寧</div></article>
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="mh">
+    <h2 id="mh">更多北商數媒轉譯作品</h2>
+    <p class="lede">同學們用創意將小說、詩與散文轉成動畫與數位繪本。</p>
+    <div class="mgrid">
+      <article class="m"><figure class="fimg"><img src="../img/expo-1129/works/x01.jpg" alt="「無父之人」線稿動畫畫面" loading="lazy"></figure><div class="sty">動畫影片</div><h3>無父之人</h3><p>線稿與大字句交錯的動畫，文字一句句在畫面中浮現。</p></article>
+      <article class="m"><figure class="fimg"><img src="../img/expo-1129/works/x02.jpg" alt="「我和我追逐的垃圾車」方塊風格動畫畫面" loading="lazy"></figure><div class="sty">動畫影片</div><h3>我和我追逐的垃圾車</h3><p>用方塊遊戲般的場景搭起小房間，以另一種視覺語言轉譯文本。</p></article>
+      <article class="m"><figure class="fimg"><img src="../img/expo-1129/works/x03.jpg" alt="「刻在你心底的名字」繪本分鏡" loading="lazy"></figure><div class="sty">數位繪本</div><h3>刻在你心底的名字</h3><p>阿漢與 Birdy 的青春，從相遇、心動到失落，以分鏡圖文鋪陳。</p></article>
+      <article class="m"><figure class="fimg"><img src="../img/expo-1129/works/x04.jpg" alt="「嗨！我是翠玉白菜」繪本封面" loading="lazy"></figure><div class="sty">數位繪本</div><h3>翠玉白菜</h3><p>改編余光中〈翠玉白菜〉。小女孩在故宮的一句提問，帶出玉石成為國寶的旅程。</p></article>
+      <article class="m"><figure class="fimg"><img src="../img/expo-1129/works/x05.jpg" alt="「如果愛不是愛」繪本封面" loading="lazy"></figure><div class="sty">數位繪本</div><h3>如果愛不是愛</h3><p>改編林奕含《房思琪的初戀樂園》，談藏在信任與崇拜裡的傷害。</p></article>
+    </div>
+  </section>
+
+  <section class="talk" aria-labelledby="th">
+    <h2 id="th">座談分享｜北商大數媒系：把文學擺渡成影像</h2>
+    <div class="txt">
+      <p>下午的跨校座談中，數媒系蕭雨青老師代表北商大分享創作歷程。透過本次的徵件，將文學帶進影視課程：先讓同學把文本讀透、彼此討論，再寫企劃、畫分鏡、上街取景，在課堂上一次次修改。</p>
+      <p>蕭老師指出，從文本的閱讀到理解、在課程時間內完成的「有限制的設計」，反而讓同學聚焦，找出最適合的表現方式。學生學到的不只是動畫技術，還有用設計師的眼睛讀文學、重新認識台灣的土地，以及在九校交流中打開的跨域視野。</p>
+      <div class="pull">「動畫本身就是一座渡口。」<cite>— 數媒系 蕭雨青 老師</cite></div>
+      <div class="mentors">創作期間的業師協助：<b>林妤</b>老師（文學轉譯）、<b>李翌誠</b>老師、<b>胡宏愈</b>老師（動畫）</div>
+    </div>
+    <div class="slides">
+      <div class="frame"><iframe src="https://drive.google.com/file/d/15ctGXMjotpEmePYFGNjObuywH0AD1pyV/preview" title="渡口之間 北商大數媒系分享簡報" allowfullscreen loading="lazy"></iframe></div>
+      <p class="links">北商大數媒系座談簡報｜<a href="https://drive.google.com/file/d/15ctGXMjotpEmePYFGNjObuywH0AD1pyV/view" target="_blank" rel="noopener">在 Google 雲端硬碟開啟 ↗</a><br>同場分享：清華大學《傀儡花》轉譯簡報｜<a href="https://drive.google.com/file/d/10UxXUGMoYzulhpW4E8VELXVnjnpqKnLM/view" target="_blank" rel="noopener">開啟 PDF ↗</a></p>
+    </div>
+  </section>
+
+  <section class="spread" aria-labelledby="sh">
+    <h2 id="sh">現場直擊｜展場與開幕座談</h2>
+    <div class="pgrid">
+      <figure><img src="../img/expo-1129/e04.jpg" alt="同學站在渡口之間成果展主視覺入口前合影" loading="lazy"><figcaption>▲ 同學在「渡口之間」展覽主視覺前合影，展期 11.27–12.13。</figcaption></figure>
+      <figure><img src="../img/expo-1129/e05.jpg" alt="同學在展場作品螢幕前自拍" loading="lazy"><figcaption>▲ 在自己的作品前留下紀念。</figcaption></figure>
+      <figure><img src="../img/expo-1129/e06.jpg" alt="師生拿著國立臺北商業大學手舉牌在展場合影" loading="lazy"><figcaption>▲ 北商大師生在展場合影。</figcaption></figure>
+      <figure><img src="../img/expo-1129/e01.jpg" alt="臺灣文學糧倉開幕座談會現場，座無虛席，講者於前方書牆旁分享" loading="lazy"><figcaption>▲ 文學與數位藝術跨域座談，作家、藝術家與各校師生把文學糧倉擠得滿滿。</figcaption></figure>
+      <figure><img src="../img/expo-1129/e02.jpg" alt="開幕座談來賓與師生專注聆聽" loading="lazy"><figcaption>▲ 來賓與師生聆聽作家、藝術家對談。</figcaption></figure>
+      <figure><img src="../img/expo-1129/e03.jpg" alt="座談會另一側的觀眾席" loading="lazy"><figcaption>▲ 座談吸引許多文學與設計愛好者到場。</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="reel" aria-labelledby="vh">
+    <h2 id="vh">影像紀錄</h2>
+    <div class="frame"><iframe src="https://drive.google.com/file/d/1Yz0QZecCEa3AcC5fVKxQ54a44C80ty-4/preview" title="渡口之間開幕現場影片" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <p>開幕當天現場影片。播放不順時可 <a href="https://drive.google.com/file/d/1Yz0QZecCEa3AcC5fVKxQ54a44C80ty-4/view" target="_blank" rel="noopener">在 Google 雲端硬碟開啟 ↗</a></p>
+  </section>
+
+  <section class="works" aria-labelledby="wh">
+    <h2 id="wh">同場他校作品</h2>
+    <div class="wgrid">
+      <div class="w"><span class="school">國立清華大學</span><h3>傀儡花</h3><p>陳耀昌《傀儡花》｜水墨動畫、互動網頁與聲音設計</p></div>
+      <div class="w"><span class="school">國立臺北科技大學</span><h3>時間未逝・記憶如雨</h3><p>顏艾琳〈窗外有河流過〉｜以觀眾身影與殘影構成的互動裝置</p></div>
+      <div class="w"><span class="school">國立臺東大學</span><h3>判決的重量</h3><p>唐福睿《八尺門的辯護人》｜在選擇中思考法律與人權的法庭互動遊戲</p></div>
+      <div class="w"><span class="school">國立清華大學</span><h3>野豬渡河</h3><p>張貴興《野豬渡河》｜工筆風琴本結合 AI 動畫</p></div>
+    </div>
+  </section>
+
+  <section class="press" aria-labelledby="ph">
+    <h2 id="ph">媒體報導索引</h2>
+    <a href="https://www.cna.com.tw/news/acul/202611290164.aspx" target="_blank" rel="noopener"><span class="o">中央社</span><span class="t">學生巧思打造影像、裝置 轉譯台灣文學成果展出<small>2026.11.29</small></span></a>
+    <a href="https://news.ltn.com.tw/amp/news/life/breakingnews/5657158" target="_blank" rel="noopener"><span class="o">自由時報</span><span class="t">台灣文學化身互動藝術 數位詮釋楊牧詩作、陳澄波故事<small>2026.11.29</small></span></a>
+    <a href="https://today.line.me/tw/v3/article/GgPkRGP" target="_blank" rel="noopener"><span class="o">青年日報</span><span class="t">《渡口之間》數位轉譯展 臺文多元詮釋新視界<small>LINE TODAY 轉載</small></span></a>
+    <a href="https://www.hakkatv.org.tw/news-detail/1795948397295133" target="_blank" rel="noopener"><span class="o">客家電視台</span><span class="t">臺文館.北科大合作 推數位轉譯展「渡口之間」<small>2026.11.29</small></span></a>
+    <a href="https://www.facebook.com/share/p/1HqU4rDwYi/" target="_blank" rel="noopener"><span class="o">向陽 臉書</span><span class="t">成果展開幕座談分享全文<small>2026.11.29</small></span></a>
+    <a href="https://www.facebook.com/share/p/1A2gEb5gc8/" target="_blank" rel="noopener"><span class="o">文學糧倉 臉書</span><span class="t">渡口之間｜以文學相遇，以創作啟程<small>2026.11.29</small></span></a>
+  </section>
+
+  <footer>
+    <span>國立臺北商業大學 數位多媒體設計系 · 115 學年度第 1 學期 校外展演</span>
+    <a href="../">回 115-1 活動總覽 →</a>
+  </footer>
+</div>
+
+<script>
+/* 標題版面的網點插畫：用網點畫出遠近的街屋輪廓，象徵大稻埕 */
+(function(){
+  var c=document.getElementById('ht'); if(!c) return;
+  function draw(){
+    var r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1, W=r.width, H=r.height;
+    c.width=W*dpr; c.height=H*dpr; var g=c.getContext('2d'); g.scale(dpr,dpr);
+    var cs=getComputedStyle(document.documentElement), ink=cs.getPropertyValue('--ink').trim(), red=cs.getPropertyValue('--red').trim();
+    g.clearRect(0,0,W,H);
+    var step=7;
+    // skyline profile: arcade shophouses
+    var bays=Math.max(6,Math.round(W/90)), bw=W/bays, heights=[];
+    for(var i=0;i<bays;i++){ heights.push(0.30+0.35*Math.abs(Math.sin(i*1.7+0.6))); }
+    for(var y=0;y<H;y+=step){
+      for(var x=0;x<W;x+=step){
+        var b=Math.min(bays-1,Math.floor(x/bw)), top=H*(1-heights[b]);
+        var t=0;
+        if(y>top){ // building
+          var lx=(x%bw)/bw, ly=(y-top)/(H-top);
+          var window_=(lx>0.2&&lx<0.42||lx>0.58&&lx<0.8)&&((ly>0.12&&ly<0.32)||(ly>0.45&&ly<0.62));
+          var arch=ly>0.74&&lx>0.15&&lx<0.85;
+          t=window_?0.15:(arch?0.05:0.55-0.25*ly);
+        } else { t=0.06+0.10*(y/H); }
+        var rad=Math.max(0,t)*step*0.62;
+        if(rad<0.3) continue;
+        g.fillStyle=ink; g.globalAlpha=0.55;
+        g.beginPath(); g.arc(x+step/2,y+step/2,rad,0,Math.PI*2); g.fill();
+      }
+    }
+    // sun / lantern
+    g.globalAlpha=0.9; g.fillStyle=red; g.beginPath(); g.arc(W*0.82,H*0.22,Math.min(W,H)*0.09,0,Math.PI*2); g.fill();
+    g.globalAlpha=1;
+  }
+  draw(); var to; window.addEventListener('resize',function(){clearTimeout(to);to=setTimeout(draw,150);});
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+})();
+</script>
+</body>
+</html>
