@@ -440,7 +440,7 @@ $('#zoomOut').onclick=e=>{e.stopPropagation();zoomed=false;applyZoom()};
 
 // ---------- 啟動 ----------
 async function login(){if(!F){toast('網站還沒設定好 Firebase');return}const pr=new F.GoogleAuthProvider();if(CFG.domain)pr.setCustomParameters({hd:CFG.domain});
- try{await F.signInWithPopup(auth,pr)}catch(e){if(/popup/.test(e.code||''))F.signInWithRedirect(auth,pr);else toast('登入失敗：'+(e.code||''))}}
+ try{await F.signInWithPopup(auth,pr)}catch(e){const c=e.code||'';if(c==='auth/popup-blocked')toast('登入視窗被擋住了，請允許這個網站開啟彈出視窗後再按一次');else if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')toast('登入視窗關掉了，再按一次「用 Google 登入」');else if(c==='auth/unauthorized-domain')toast('這個網址還沒加入 Firebase 授權網域');else toast('登入失敗：'+c)}}
 function listen(){const q=(c,...x)=>F.query(F.collection(db,c),...x),on=(qq,fn)=>unsub.push(F.onSnapshot(qq,s=>{fn(s.docs.map(d=>({...d.data(),id:d.id})));renderAll()},err=>{console.error(err);toast('讀取資料失敗：'+err.code)}));
  const ob=F.orderBy('t','desc');
  on(q('profiles'),l=>{P=Object.fromEntries(l.map(x=>[x.id,x]));loaded=true;if(P[me]&&Date.now()-(P[me].seen||0)>36e5&&!listen.s){listen.s=1;w(()=>F.updateDoc(F.doc(db,'profiles',me),{seen:Date.now()}))}if(!P[me]&&!listen.r){listen.r=1;setTimeout(openReg,300)}});
@@ -453,7 +453,6 @@ function listen(){const q=(c,...x)=>F.query(F.collection(db,c),...x),on=(qq,fn)=
  if(!CFG.firebase.apiKey){$('#hstat').textContent='尚未設定 Firebase（見設定說明）';return}
  try{const[a,u,s]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);F={...u,...s};
   const app=a.initializeApp(CFG.firebase);auth=u.getAuth(app);db=s.getFirestore(app);
-  u.getRedirectResult(auth).catch(()=>{});
   u.onAuthStateChanged(auth,user=>{unsub.forEach(f=>f());unsub=[];P={};POSTS=[];N=[];R={};W=[];POLLS=[];VOTES=[];TH=[];RP=[];PV={};loaded=false;listen.s=listen.r=0;
    if(!user){me=null;admin=false;renderAll();return}
    email=(user.email||'').toLowerCase();
