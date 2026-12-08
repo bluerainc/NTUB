@@ -20,7 +20,7 @@ h1,h2,h3{font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--grass2);color:#fff;padding:12px 0 10px}
 header .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sign{background:var(--wood);border-radius:14px;padding:6px 16px;box-shadow:0 4px 0 #6d4728;font-size:clamp(20px,4.6vw,30px)}
+.clock{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;background:#ffffff26;border:2px solid #ffffff55;border-radius:14px;padding:4px 12px;color:#fff}.clock span{font-size:13px}.clock b{font-size:22px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}@media(max-width:600px){.clock{flex-direction:row;align-items:baseline;gap:6px;padding:3px 10px}.clock b{font-size:16px}}.sign{background:var(--wood);border-radius:14px;padding:6px 16px;box-shadow:0 4px 0 #6d4728;font-size:clamp(20px,4.6vw,30px)}
 .hstat{font-size:14px;flex:1 1 160px}@media(max-width:600px){.hstat{order:3;flex-basis:100%}}
 .me{display:flex;gap:8px;align-items:center}
 .me button{background:#fff;color:#4a3826;padding:0 12px;display:flex;gap:6px;align-items:center}
@@ -91,6 +91,7 @@ dialog::backdrop{background:#2a3a2c88}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 0.82" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="t"/><feBlend in="t" in2="SourceGraphic" mode="multiply"/></filter></defs></svg>
 <header><div class="wrap">
   <div class="sign" id="signTx">數媒大一 島民廣場</div>
+  <div class="clock" id="clock" aria-live="off"><span id="ckD"></span><b id="ckT"></b></div>
   <div class="hstat" id="hstat">正在登島…</div>
   <div class="me"><button class="bell" id="bellBtn" hidden>留言 <b id="bellN">0</b></button><button id="meBtn">用 Google 登入</button></div>
 </div></header>
@@ -654,6 +655,12 @@ function chatter(){const map=$('#map');map.querySelectorAll('.say').forEach(e=>e
  const mr=map.getBoundingClientRect(),br=b.getBoundingClientRect(),d=document.createElement('div');d.className='say';d.textContent=tx;
  d.style.left=((br.left+br.width/2-mr.left)/mr.width*100)+'%';d.style.top=((br.top-mr.top)/mr.height*100)+'%';map.append(d);setTimeout(()=>d.remove(),3500)}
 setInterval(()=>{if(!document.hidden)chatter()},5000);
+{const WK='日一二三四五六';let lastDay='';
+ const tick=()=>{const d=new Date(),day=d.toDateString();
+  $('#ckD').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WK[d.getDay()];
+  $('#ckT').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  if(lastDay&&lastDay!==day)renderAll();lastDay=day};
+ tick();setTimeout(()=>{tick();setInterval(tick,60000)},(60-new Date().getSeconds())*1000+50)}
 window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(renderMap,200)});
 </script>
 </body>
