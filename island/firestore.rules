@@ -1,13 +1,13 @@
 rules_version = '2';
 // 數媒大一島民廣場 — Firestore 安全規則
-// 1. 把 admin() 裡的信箱換成你的導師 Google 信箱（要和 index.html 的 CFG.admins 一致）
-// 2. 若只限學校信箱，把 domainOK() 改成：return request.auth.token.email.matches('.*@ntub[.]edu[.]tw$');
+// 導師信箱設定在 admin()，要和 index.html 的 CFG.admins 一致
+// 若只限學校信箱，把 domainOK() 改成：return request.auth.token.email.matches('.*@ntub[.]edu[.]tw$');
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function domainOK() { return true; }
     function authed() { return request.auth != null && domainOK(); }
-    function admin() { return request.auth != null && request.auth.token.email in ['你的導師Google信箱@gmail.com']; }
+    function admin() { return request.auth != null && request.auth.token.email in ['bluerain@ntub.edu.tw']; }
     function me() { return request.auth.uid; }
     function member() { return authed() && exists(/databases/$(database)/documents/profiles/$(request.auth.uid)); }
     function byMe() { return request.resource.data.by == request.auth.uid; }
