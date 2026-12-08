@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>數媒大一島民廣場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#86d6e8,#163a4f);--grass:light-dark(#8acb70,#2e5a39);--grass2:light-dark(#72b65d,#254a2f);--sand:light-dark(#f3e2b0,#5d5337);--paper:light-dark(#fff9ec,#18211c);--card:light-dark(#fff,#243029);--ink:light-dark(#4a3826,#f2e9d7);--mute:light-dark(#8a755d,#b9ad95);--wood:light-dark(#a8744a,#8b5f3b);--line:light-dark(#ecdcbc,#38463c);--yel:#ffd23f;--coral:#ff7f6b;--teal:#3fb3a3}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Huninn,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pri{background:var(--yel);color:#4a3826;box-shadow:0 3px 0 #d9a91d}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(3vw,12px)}
+h1,h2,h3{font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--grass2);color:#fff;padding:12px 0 10px}
+header .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sign{background:var(--wood);border-radius:14px;padding:6px 16px;box-shadow:0 4px 0 #6d4728;font-size:clamp(20px,4.6vw,30px)}
+.hstat{font-size:14px;flex:1 1 160px}@media(max-width:600px){.hstat{order:3;flex-basis:100%}}
+.me{display:flex;gap:8px;align-items:center}
+.me button{background:#fff;color:#4a3826;padding:0 12px;display:flex;gap:6px;align-items:center}
+.me svg{width:34px;height:40px}
+.bell b{background:var(--coral);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;font-weight:400}
+.bubble{margin:12px auto 0;background:var(--yel);color:#4a3826;border-radius:18px;padding:10px 16px;display:none;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bubble.on{display:flex}.bubble button,.bubble a{min-height:38px;background:#fff;color:#4a3826;border-radius:99px;padding:6px 14px;text-decoration:none}
+.mapbox{position:relative;aspect-ratio:1199/1312;max-width:720px;margin:14px auto 0;border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
+.mapbox>img{position:absolute;inset:0;width:100%;height:100%;display:block}@media (prefers-color-scheme:dark){.mapbox>img{filter:brightness(.88)}}
+.sky{fill:light-dark(#8fd0c4,#0f2f2d)}.stars{fill:light-dark(transparent,#fff7d6)}.cloud{fill:light-dark(#fff,#2f4f4c)}.moon{fill:light-dark(#fff6d8,#ffeeb0)}.pl1{stop-color:light-dark(#a3da86,#43804a)}.pl2{stop-color:light-dark(#7cc26b,#2c5f36)}.road{stroke:light-dark(#f3e2b0,#7a6b45)}.plaza{fill:light-dark(#f3e2b0,#7a6b45)}
+.zsign{position:absolute;transform:translateX(-50%);background:var(--wood);color:#fff;min-height:0;padding:3px 10px;border-radius:10px;font-size:clamp(11px,2.2vw,16px);box-shadow:0 3px 0 #6d4728;white-space:nowrap}
+.zsign.on{background:var(--coral);box-shadow:0 3px 0 #c4513f}
+.crowd{position:absolute;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-end;overflow:hidden}
+.crowd{justify-content:center;flex-wrap:nowrap!important;align-items:flex-end}.crowd button{all:unset;cursor:pointer;position:relative;width:min(34px,7.2vw);aspect-ratio:100/120;transition:transform .2s}
+.crowd button:hover{transform:translateY(-4px)}.crowd button.old{opacity:.5}.crowd svg{width:100%;height:100%;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px #0005)}
+.cake{position:absolute;right:-4px;top:-2px;width:46%}
+.more{align-self:center;background:#fff;color:#4a3826;border-radius:99px;font-size:11px;padding:0 6px}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;overflow-x:auto;padding-bottom:6px}.tabs button{flex:none}
+.tabs button.on,.sub button.on{background:var(--coral);color:#fff;box-shadow:0 3px 0 #c4513f}
+.sub{display:flex;gap:6px;border-bottom:2px dashed var(--line);padding-bottom:10px;overflow-x:auto}.sub button{flex:none;min-height:40px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:6px 0 40px}
+.zhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.zhead h2{font-size:clamp(26px,5vw,36px)}.zhead p{margin:0;color:var(--mute)}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 var(--line)}
+textarea,.f input,.f select{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);font-size:16px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:36px;padding:0 12px;font-size:14px}.chip.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 #2c8478}
+.to{background:var(--yel);color:#4a3826;border-radius:99px;padding:2px 10px;font-size:14px}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.av{width:44px;height:52px;cursor:pointer;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0}.av svg{width:100%;height:100%}
+.who{font-size:14px;color:var(--mute)}.who b{color:var(--ink);font-weight:400;font-size:16px}
+.post p,.body{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{font-size:12px;border-radius:8px;padding:1px 8px;background:var(--line)}
+.tag.揪團{background:#ffd9cf;color:#a33b26}.tag.宣告{background:#fff0b3;color:#7a5a00}.tag.問作業{background:#d6efe9;color:#1f6d62}.tag.揪吃飯,.tag.活動{background:#ffd9cf;color:#a33b26}.tag.作品,.tag.推薦{background:#e3e6ff;color:#3946a8}.tag.求回饋,.tag.組隊{background:#d6efe9;color:#1f6d62}.lnk{color:var(--teal)}.tag.置頂{background:var(--coral);color:#fff}.tag.已結束,.tag.已鎖定{background:#ddd;color:#555}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.acts button{min-height:36px;padding:0 12px;font-size:14px}.acts .on{background:var(--teal);color:#fff;box-shadow:0 3px 0 #2c8478}
+.mini{display:inline-flex}.mini svg{width:22px;height:26px;margin-right:-4px}
+.notice{border-left:8px solid var(--yel)}.notice h3{font-size:20px}.due{color:var(--coral);font-size:14px}
+.stamp{display:inline-block;transform:rotate(-8deg);border:3px solid var(--coral);color:var(--coral);border-radius:10px;padding:0 8px}
+.empty{color:var(--mute);text-align:center;padding:18px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bday{text-align:center;padding:10px}.bday .av{width:64px;height:76px;position:relative;display:inline-block}.bday .d{font-size:14px;color:var(--mute)}
+.sm{font-size:13px;color:var(--mute)}
+.poll h3{font-size:20px;margin:4px 0 10px}
+.ob{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;overflow:hidden}
+.ob:disabled{cursor:default}.ob .fill{position:absolute;inset:0 auto 0 0;background:light-dark(#d6efe9,#1f4a44);transition:width .4s}
+.ob.mine{border-color:var(--teal)}.ob .lab,.ob .num{position:relative}.ob .num{float:right;color:var(--mute);font-size:14px;white-space:nowrap;margin-left:8px}
+.ob .mini{position:relative;display:flex;margin-top:4px}
+.thr{cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.thr h3{font-size:18px}.cnt{background:var(--yel);color:#4a3826;border-radius:12px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.teach{border:2px dashed var(--wood);border-radius:20px;padding:16px;margin:0 0 40px;display:none}.teach.on{display:grid;gap:14px}.teach h2{font-size:28px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+dialog{border:0;border-radius:24px;padding:0;width:min(600px,94vw);max-height:90vh;background:var(--paper);color:var(--ink);box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#2a3a2c88}
+.dl{padding:18px;display:grid;gap:12px}.dl h2{font-size:24px}
+.avb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.avb>svg{width:120px;height:144px;background:var(--grass);border-radius:20px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.opt button{min-height:36px;min-width:36px;padding:0 8px;font-size:13px;border:3px solid transparent}.opt button.on{border-color:var(--coral)}
+.sw{width:36px;padding:0!important}.lbl{font-size:14px;color:var(--mute);margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.priv{background:#fff0b3;color:#5c4400;border-radius:12px;padding:8px 12px;font-size:14px;margin:0}
+.pc{text-align:center}.pc svg{width:130px;height:156px;background:var(--grass);border-radius:24px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.gate{text-align:center;padding:30px 16px}.gate h2{font-size:30px;margin-bottom:8px}
+@media(max-width:600px){.avb{grid-template-columns:minmax(0,1fr)}.avb>svg{margin:0 auto}.thr{grid-template-columns:36px minmax(0,1fr)}.thr .cnt{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="sign" id="signTx">數媒大一 島民廣場</div>
+  <div class="hstat" id="hstat">正在登島…</div>
+  <div class="me"><button class="bell" id="bellBtn" hidden>留言 <b id="bellN">0</b></button><button id="meBtn">用 Google 登入</button></div>
+</div></header>
+<div class="wrap">
+  <div class="bubble" id="lineTip"><span>LINE 內建瀏覽器無法用 Google 登入，請改用手機瀏覽器開啟。</span><a id="lineOpen" href="#">用外部瀏覽器開啟</a></div>
+  <div class="bubble" id="bubble"><span id="bubbleTx"></span><button id="bubbleGo">去廣場蓋章</button></div>
+</div>
+<main class="wrap">
+<div class="mapbox" id="map">
+<img src="map.jpg" alt="班級小島插畫地圖：校舍、運動場、交誼廳、系學會、展示館、中央廣場與美食街" width="1199" height="1312">
+</div>
+<div class="tabs" id="tabs"></div>
+<section class="panel" id="panel"></section>
+<section class="teach" id="teach">
+  <h2>導師後台</h2>
+  <div class="card"><h3>發布公告</h3>
+    <form id="nForm" class="f" style="display:grid;gap:8px;margin-top:8px">
+      <input id="nTitle" placeholder="標題，例如：12/15 班會" required maxlength="60">
+      <textarea id="nBody" placeholder="內容" rows="3" required maxlength="1000"></textarea>
+      <label>截止日（可空白）<input id="nDue" type="date"></label>
+      <button class="pri" type="submit">貼到公佈欄</button>
+    </form></div>
+  <div class="card"><h3>公告已讀狀況</h3><div id="readStat"></div></div>
+  <div class="card"><h3>投票參與狀況</h3><div id="pollStat"></div></div>
+  <div class="card"><h3>同學聯絡資料（只有導師看得到）</h3><div class="row" style="margin:8px 0"><button id="csvBtn">複製成表格文字</button></div><div class="scroll" id="contacts"></div></div>
+</section>
+</main>
+
+<dialog id="regDlg"><form class="dl f" id="regForm">
+  <h2 id="regH">登記成為島民</h2>
+  <div class="avb"><svg id="avPrev" viewBox="0 0 100 120"></svg><div id="avOpts"></div></div>
+  <div class="grid2">
+    <label>姓名<input id="fName" required maxlength="20"></label>
+    <label>暱稱（大家看到的）<input id="fNick" required maxlength="12"></label>
+    <label>生日<input id="fBirth" type="date" required></label>
+    <label>LINE ID<input id="fLine" maxlength="40"></label>
+    <label>手機<input id="fPhone" type="tel" pattern="09[0-9]{8}" placeholder="09xxxxxxxx" required></label>
+    <label>信箱<input id="fEmail" type="email" required></label>
+    <label>緊急聯絡人<input id="fEcName" required maxlength="20"></label>
+    <label>關係<input id="fEcRel" placeholder="例如：母親" required maxlength="10"></label>
+    <label>緊急聯絡人電話<input id="fEcPhone" type="tel" required maxlength="20"></label>
+    <label>一句話狀態<input id="fStatus" maxlength="30" placeholder="例如：期末要活下去"></label>
+  </div>
+  <label class="row"><input type="checkbox" id="fShowLine" style="width:auto;min-height:0"> 讓同學看到我的 LINE ID</label>
+  <p class="priv">手機、信箱、緊急聯絡人與出生年份只有導師看得到。同學只會看到暱稱、頭像、生日月日；本名要點開名片才看得到。</p>
+  <div class="row"><button class="pri" id="regSave" type="submit">完成登島</button><button type="button" data-close>先不要</button></div>
+</form></dialog>
+<dialog id="pDlg"><div class="dl" id="pBody"></div></dialog>
+<dialog id="wDlg"><form class="dl" id="wForm"><h2 id="wH">送生日祝福</h2><textarea id="wTx" rows="3" maxlength="120" required></textarea><div class="row"><button class="pri" type="submit">送出蛋糕</button><button type="button" data-close>取消</button></div></form></dialog>
+<dialog id="iDlg"><div class="dl"><h2>給我的留言</h2><div id="iBody" style="display:grid;gap:10px"></div><button data-close>關閉</button></div></dialog>
+<dialog id="pollDlg"><form class="dl f" id="pollForm">
+  <h2>發起投票</h2>
+  <input id="pQ" placeholder="問題，例如：班服顏色？" required maxlength="80">
+  <div id="pOpts" style="display:grid;gap:6px"></div>
+  <button type="button" id="pAdd" class="chip">＋ 加選項</button>
+  <label class="row"><input type="checkbox" id="pMulti" style="width:auto;min-height:0"> 可複選</label>
+  <label>截止時間（可空白）<input id="pEnd" type="datetime-local"></label>
+  <p class="priv">記名投票：大家看得到誰投了哪個選項。</p>
+  <div class="row"><button class="pri" type="submit">發起</button><button type="button" data-close>取消</button></div>
+</form></dialog>
+<dialog id="thDlg"><form class="dl f" id="thForm">
+  <h2>開新討論</h2>
+  <input id="tTitle" placeholder="討論主題，例如：期末成果展要做什麼？" required maxlength="60">
+  <textarea id="tBody" placeholder="說明一下想討論什麼" maxlength="1000" required></textarea>
+  <div class="row"><button class="pri" type="submit">開討論</button><button type="button" data-close>取消</button></div>
+</form></dialog>
+<dialog id="tvDlg"><div class="dl" id="tvBody"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ====== 設定區：照「設定說明.md」填好這裡 ====== */
+const CFG={
+  firebase:{apiKey:"",authDomain:"",projectId:"",appId:""},
+  admins:["你的導師Google信箱@gmail.com"],   // 導師（可多位），要和 firestore.rules 裡一致
+  domain:"",                                  // 只限學校信箱登入時填，例如 "ntub.edu.tw"；空白＝任何 Google 帳號
+  title:"數媒大一 島民廣場"
+};
+/* ============================================ */
+const V="10.12.2",FB="https://www.gstatic.com/firebasejs/"+V+"/";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SKIN=['#ffe0c4','#f6c9a0','#e0a777','#b97a4e','#8a5634'],HC=['#3b2a20','#7a4a2a','#d9a441','#c84f3a','#5b6bd6','#2e8b6e','#e8a0c0','#e9e9e9'],CL=['#ff8a65','#4fb3a5','#6c8cff','#f6c945','#e86fa0','#7cc26b','#9a7bd6','#5d4b3c'];
+const HAIR=['短髮','長髮','側分','包包頭'],EYES=['圓眼','笑眼','閃亮'],ACC=['無','眼鏡','毛帽','小芽','耳機'];
+const ZONES={
+ school:{n:'校園廣場',sh:'校園',d:'公告・班務・學校大小事',s:[607,150],c:[607,418],tags:['生活','宣告','揪團','問作業']},
+ study:{n:'交誼自習室',sh:'自習室',d:'作業・組隊・閒聊',s:[412,482],c:[412,652],tags:['問作業','組隊','生活','揪團']},
+ sport:{n:'運動場',sh:'運動場',d:'系隊・體育課・揪打球',s:[235,262],c:[240,395],tags:['揪團','系隊','生活']},
+ club:{n:'系學會活動中心',sh:'系學會',d:'系上活動・迎新・宿營',s:[978,545],c:[1000,752],tags:['活動','宣告','揪團','生活']},
+ gallery:{n:'作品展示館',sh:'展示館',d:'作品分享・互相回饋',s:[955,785],c:[905,968],tags:['作品','求回饋','靈感']},
+ party:{n:'本月壽星派對',sh:'壽星',d:'生日・星座・祝福',s:[575,612],c:[575,840],tags:['生活','揪團']},
+ food:{n:'美食小吃街',sh:'美食街',d:'揪吃飯・推薦美食',s:[452,872],c:[560,1045],tags:['揪吃飯','推薦','生活']}};
+const JOIN=['揪團','揪吃飯','活動','組隊'];
+const EMPTY={school:'留下第一句話吧！',study:'問一題作業或分享今天的進度吧！',sport:'發個揪團打球吧！',club:'系上有什麼活動？貼出來讓大家知道。',gallery:'貼上你的第一件作品，讓同學給點回饋。',party:'祝壽星生日快樂吧！',food:'學校附近哪家好吃？推薦一下，或揪個午餐。'};
+const nn=(v,m)=>Math.max(0,Math.min(m-1,v|0));
+function av(o={}){o=o||{};const s=SKIN[nn(o.s,5)],h=HC[nn(o.hc,8)],c=CL[nn(o.c,8)],hs=nn(o.h,4),e=nn(o.e,3),a=nn(o.a,5);
+ const front='<path d="M20 50Q20 18 50 18Q80 18 80 50Q72 34 50 34Q28 34 20 50Z" fill="'+h+'"/>';let back='',hair=front;
+ if(hs==1)back='<path d="M18 50Q18 16 50 16Q82 16 82 50L84 88Q70 82 66 62H34Q30 82 16 88Z" fill="'+h+'"/>';
+ if(hs==2)hair='<path d="M19 56Q16 16 52 17Q84 20 81 56Q76 40 64 32Q50 41 26 40Q21 46 19 56Z" fill="'+h+'"/>';
+ if(hs==3)hair=front+'<circle cx="50" cy="15" r="10" fill="'+h+'"/>';
+ const eyes=e==1?'<path d="M36 57Q40 51 44 57M56 57Q60 51 64 57" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/>':e==2?'<circle cx="40" cy="56" r="5" fill="#2b2118"/><circle cx="60" cy="56" r="5" fill="#2b2118"/><circle cx="41.5" cy="54" r="1.8" fill="#fff"/><circle cx="61.5" cy="54" r="1.8" fill="#fff"/>':'<circle cx="40" cy="56" r="3.6" fill="#2b2118"/><circle cx="60" cy="56" r="3.6" fill="#2b2118"/>';
+ const acc=['','<g stroke="#2b2118" stroke-width="2" fill="none"><circle cx="40" cy="56" r="8"/><circle cx="60" cy="56" r="8"/><path d="M48 56h4"/></g>',
+  '<path d="M19 44Q19 10 50 10Q81 10 81 44Z" fill="'+c+'"/><rect x="17" y="38" width="66" height="9" rx="4" fill="#fff" opacity=".8"/><circle cx="50" cy="9" r="6" fill="#fff"/>',
+  '<path d="M50 20V8" stroke="#3f8a4a" stroke-width="3"/><ellipse cx="43" cy="8" rx="7" ry="4" fill="#7cc26b"/><ellipse cx="57" cy="6" rx="7" ry="4" fill="#7cc26b"/>',
+  '<path d="M18 54Q18 12 50 12Q82 12 82 54" stroke="#3a3a3a" stroke-width="5" fill="none"/><rect x="12" y="46" width="11" height="18" rx="5" fill="#ff7f6b"/><rect x="77" y="46" width="11" height="18" rx="5" fill="#ff7f6b"/>'][a];
+ return back+'<rect x="30" y="80" width="40" height="34" rx="14" fill="'+c+'"/><rect x="44" y="80" width="12" height="8" rx="3" fill="#fff" opacity=".6"/><circle cx="50" cy="52" r="30" fill="'+s+'"/>'+hair+eyes+'<circle cx="33" cy="65" r="4.5" fill="#ff8f8f" opacity=".45"/><circle cx="67" cy="65" r="4.5" fill="#ff8f8f" opacity=".45"/><path d="M45 67Q50 71 55 67" stroke="#2b2118" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+acc}
+const svgAv=o=>'<svg viewBox="0 0 100 120">'+av(o)+'</svg>';
+const CAKE='<svg class="cake" viewBox="0 0 40 40"><rect x="6" y="20" width="28" height="16" rx="4" fill="#f7b6c9" stroke="#fff" stroke-width="2"/><rect x="10" y="12" width="20" height="10" rx="3" fill="#fff9ec"/><path d="M20 12V5" stroke="#6c8cff" stroke-width="2.5"/><circle cx="20" cy="4" r="2.5" fill="#ffd23f"/></svg>';
+function sign(m,d){const c=[20,19,21,20,21,22,23,23,23,24,22,22],nm=['摩羯','水瓶','雙魚','牡羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯'];return(d<c[m-1]?nm[m-1]:nm[m])+'座'}
+const md=bd=>{const[m,d]=String(bd||'').split('-').map(Number);return{m:m||0,d:d||0}};
+const M=new Date().getMonth()+1;
+const ago=t=>{const s=(Date.now()-t)/1e3;if(s<60)return'剛剛';if(s<3600)return(s/60|0)+' 分鐘前';if(s<86400)return(s/3600|0)+' 小時前';const d=new Date(t);return(d.getMonth()+1)+'/'+d.getDate()};
+const fmt=t=>{const d=new Date(t);return(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+document.title=CFG.title;$('#signTx').textContent=CFG.title;
+
+// LINE 內建瀏覽器提示
+if(/\bLine\//i.test(navigator.userAgent)){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');$('#lineOpen').href=u.toString();$('#lineTip').classList.add('on')}
+
+let F,db,auth,me=null,email='',admin=false,zone='school',sub='feed',tag='生活',toId=null,wishTo=null,openTh=null,draft={};
+let P={},POSTS=[],N=[],R={},W=[],POLLS=[],VOTES=[],TH=[],RP=[],PV={},loaded=false,unsub=[];
+const nick=id=>P[id]?.nick||'某位島民';
+const isBday=p=>md(p?.bd).m===M;
+const member=()=>!!P[me];
+async function w(f,ok){try{await f();if(ok)toast(ok)}catch(e){console.error(e);toast(e.code==='permission-denied'?'沒有權限做這件事':'沒有存成功，請再試一次')}}
+
+// ---------- 地圖與分頁 ----------
+function renderMap(){const map=$('#map');map.querySelectorAll('.zsign,.crowd').forEach(e=>e.remove());
+ const by=Object.fromEntries(Object.keys(ZONES).map(k=>[k,[]]));Object.entries(P).forEach(([id,p])=>(by[p.zone]||by.school).push([id,p]));
+ for(const[k,z]of Object.entries(ZONES)){const b=document.createElement('button');b.className='zsign'+(k==zone?' on':'');b.style.left=z.s[0]/11.99+'%';b.style.top=z.s[1]/13.12+'%';b.textContent=(map.clientWidth<520?z.sh:z.n)+(by[k].length?' · '+by[k].length:'');b.onclick=()=>go(k);map.append(b);
+  const cr=document.createElement('div');cr.className='crowd';Object.assign(cr.style,{left:(z.c[0]-114)/11.99+'%',top:(z.c[1]-60)/13.12+'%',width:'19%',height:'7%'});
+  const list=by[k].sort((a,b)=>(b[1].seen||0)-(a[1].seen||0)),max=4;
+  cr.innerHTML=list.slice(0,max).map(([id,p])=>'<button data-p="'+esc(id)+'" class="'+(Date.now()-(p.seen||0)>3*864e5?'old':'')+'" aria-label="'+esc(p.nick)+'">'+svgAv(p.av)+(isBday(p)?CAKE:'')+'</button>').join('')+(list.length>max?'<span class="more">+'+(list.length-max)+'</span>':'');
+  map.append(cr)}
+ $('#tabs').innerHTML=Object.entries(ZONES).map(([k,z])=>'<button data-z="'+k+'" class="'+(k==zone?'on':'')+'">'+z.n+'</button>').join('')}
+function go(k){zone=k;sub='feed';if(!ZONES[k].tags.includes(tag))tag=ZONES[k].tags[0];try{history.replaceState(null,'','#'+k)}catch(e){}renderAll();if(member()&&P[me].zone!==k)w(()=>F.updateDoc(F.doc(db,'profiles',me),{zone:k,seen:Date.now()}))}
+
+// ---------- 區域面板 ----------
+const pollOpen=p=>!p.closed&&(!p.closeAt||Date.now()<p.closeAt);
+function postHTML(p){const pr=P[p.by]||{},lk=p.likes||[],jn=p.joins||[];
+ return'<article class="card post"><button class="av" data-p="'+esc(p.by)+'">'+svgAv(pr.av)+'</button><div><div class="who"><b>'+esc(pr.nick||'島民')+'</b> · '+ago(p.t)+' <span class="tag '+esc(p.tag)+'">'+esc(p.tag)+'</span>'+(p.to?' <span class="to">@'+esc(nick(p.to))+'</span>':'')+'</div><p>'+esc(p.text)+'</p>'+(/^https:\/\//.test(p.link||'')?'<p><a class="lnk" href="'+esc(p.link)+'" target="_blank" rel="noopener">查看作品連結 ↗</a></p>':'')+
+ '<div class="acts"><button data-like="'+esc(p.id)+'" class="'+(lk.includes(me)?'on':'')+'">拍拍 '+lk.length+'</button>'+(JOIN.includes(p.tag)?'<button data-join="'+esc(p.id)+'" class="'+(jn.includes(me)?'on':'')+'">+1 我要去 '+jn.length+'</button><span class="mini">'+jn.slice(0,8).map(i=>svgAv(P[i]?.av)).join('')+'</span>':'')+(p.by===me||admin?'<button data-delpost="'+esc(p.id)+'">刪除</button>':'')+'</div></div></article>'}
+function noticesHTML(){if(!N.length)return'<div class="card empty">公佈欄目前空空的，導師的公告會貼在這裡。</div>';
+ const mine=R[me]?.ids||[],reg=Object.keys(P).length;
+ return N.map(x=>{const rd=Object.values(R).filter(r=>(r.ids||[]).includes(x.id)).length,done=mine.includes(x.id);
+  return'<article class="card notice"><h3>'+esc(x.title)+'</h3>'+(x.due?'<div class="due">截止 '+esc(x.due)+'</div>':'')+'<p class="body">'+esc(x.body)+'</p><div class="row"><span class="sm">'+ago(x.t)+' · 已蓋章 '+rd+'/'+reg+' 人</span>'+(done?'<span class="stamp">收到</span>':'<button class="pri" data-read="'+esc(x.id)+'">我看到了，蓋章</button>')+'</div></article>'}).join('')}
+function composeHTML(){const z=ZONES[zone];if(!member())return joinHTML('在'+z.n+'發言');
+ return'<div class="card"><div class="row" style="margin-bottom:8px">'+ZONES[zone].tags.map(t=>'<button class="chip'+(t==tag?' on':'')+'" data-tag="'+t+'">'+t+'</button>').join('')+(toId?'<span class="to">給 @'+esc(nick(toId))+' <button class="chip" data-unto aria-label="取消指定">✕</button></span>':'')+'</div><textarea id="cTx" maxlength="300" placeholder="在'+z.n+'說點什麼…"></textarea>'+(zone==='gallery'?'<input id="cLink" type="url" placeholder="作品連結（Behance、Instagram、YouTube、雲端硬碟…）" style="width:100%;margin-top:6px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper)">':'')+'<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="pri" data-send>送出</button></div></div>'}
+const joinHTML=what=>'<div class="card row"><span style="flex:1">先登記成為島民，才能'+what+'。</span><button class="pri" data-reg>登記島民</button></div>';
+function partyHTML(){const ms=[sign(M,1),sign(M,28)],list=Object.entries(P).filter(([,p])=>isBday(p)).sort((a,b)=>md(a[1].bd).d-md(b[1].bd).d);
+ const nx=M%12+1,next=Object.values(P).filter(p=>md(p.bd).m===nx).length,ws=W.filter(x=>isBday(P[x.to]));
+ return'<div class="card"><h3 style="font-size:22px">'+M+' 月壽星・'+ms.join(' 與 ')+'</h3><p class="sm">下個月還有 '+next+' 位壽星排隊中</p>'+(list.length?'<div class="bgrid">'+list.map(([id,p])=>{const b=md(p.bd);return'<div class="card bday"><button class="av" data-p="'+esc(id)+'">'+svgAv(p.av)+CAKE+'</button><div>'+esc(p.nick)+'</div><div class="d">'+b.m+'/'+b.d+' · '+sign(b.m,b.d)+'</div>'+(id!==me&&member()?'<button class="chip pri" data-wish="'+esc(id)+'">送祝福</button>':'')+'</div>'}).join('')+'</div>':'<p class="empty">這個月還沒有登記的壽星。</p>')+'</div>'+
+ '<h3>祝福牆</h3>'+(ws.length?ws.slice(0,40).map(x=>'<div class="card post"><button class="av" data-p="'+esc(x.by)+'">'+svgAv(P[x.by]?.av)+'</button><div><div class="who"><b>'+esc(nick(x.by))+'</b> → <b>'+esc(nick(x.to))+'</b> · '+ago(x.t)+'</div><p>'+esc(x.text)+'</p></div></div>').join(''):'<p class="empty">還沒有人送蛋糕，當第一個吧！</p>')}
+function pollHTML(p){const vs=VOTES.filter(v=>v.poll===p.id),my=vs.find(v=>v.by===me),open=pollOpen(p),tot=vs.length;
+ const cnt=p.opts.map((_,i)=>vs.filter(v=>(v.ch||[]).includes(i)));
+ return'<article class="card poll"><div class="who"><b>'+esc(nick(p.by))+'</b> 發起 · '+ago(p.t)+' · '+(p.multi?'可複選':'單選')+(p.closeAt?' · 截止 '+fmt(p.closeAt):'')+(open?'':' <span class="tag 已結束">已結束</span>')+'</div><h3>'+esc(p.q)+'</h3>'+
+ p.opts.map((o,i)=>{const n=cnt[i].length,pct=tot?Math.round(n/tot*100):0,mine=(my?.ch||[]).includes(i);
+  return'<button class="ob'+(mine?' mine':'')+'" data-vote="'+esc(p.id)+'" data-i="'+i+'"'+(open&&member()?'':' disabled')+'><span class="fill" style="width:'+pct+'%"></span><span class="num">'+n+' 票 · '+pct+'%</span><span class="lab">'+(mine?'✓ ':'')+esc(o)+'</span><span class="mini">'+cnt[i].slice(0,12).map(v=>svgAv(P[v.by]?.av)).join('')+'</span></button>'}).join('')+
+ '<div class="acts"><span class="sm" style="flex:1">共 '+tot+' 人投票'+(open&&!my&&member()?'，點選項就能投':'')+'</span>'+((p.by===me||admin)&&open?'<button data-endpoll="'+esc(p.id)+'">結束投票</button>':'')+(p.by===me||admin?'<button data-delpoll="'+esc(p.id)+'">刪除</button>':'')+'</div></article>'}
+function thMeta(t){const rs=RP.filter(r=>r.thread===t.id);return{n:rs.length,last:rs.reduce((m,r)=>Math.max(m,r.t),t.t),ppl:[...new Set(rs.map(r=>r.by))]}}
+function threadsHTML(list){return list.map(t=>{const m=thMeta(t);return'<article class="card thr" data-th="'+esc(t.id)+'" tabindex="0"><span class="av">'+svgAv(P[t.by]?.av)+'</span><div><h3>'+(t.pin?'<span class="tag 置頂">置頂</span> ':'')+(t.lock?'<span class="tag 已鎖定">已鎖定</span> ':'')+esc(t.title)+'</h3><div class="who">'+esc(nick(t.by))+' · 最新 '+ago(m.last)+' <span class="mini">'+m.ppl.slice(0,6).map(i=>svgAv(P[i]?.av)).join('')+'</span></div></div><span class="cnt">'+m.n+' 則回覆</span></article>'}).join('')}
+function renderPanel(){const z=ZONES[zone],polls=POLLS.filter(p=>p.z===zone),ths=TH.filter(t=>t.z===zone).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||thMeta(b).last-thMeta(a).last),openPolls=polls.filter(pollOpen).length;
+ let h='<div class="zhead"><h2>'+z.n+'</h2><p>'+z.d+'</p></div>';
+ if(!me){$('#panel').innerHTML=h+'<div class="card gate"><h2>歡迎來到班上的小島</h2><p>用 Google 帳號登入，就能看公告、投票、揪團和同學聊天。</p><button class="pri" data-login>用 Google 登入</button></div>';return}
+ if(!loaded){$('#panel').innerHTML=h+'<div class="card empty">正在把島上的消息搬過來…</div>';return}
+ h+='<div class="sub">'+[['feed','動態'],['talk','討論 '+ths.length],['vote','投票'+(openPolls?' · '+openPolls+' 進行中':'')]].map(([k,t])=>'<button data-sub="'+k+'" class="'+(k==sub?'on':'')+'">'+t+'</button>').join('')+'</div>';
+ if(sub==='feed'){if(zone==='school')h+=noticesHTML();if(zone==='party')h+=partyHTML();h+=composeHTML();const ps=POSTS.filter(p=>p.z===zone).slice(0,60);
+  h+=ps.length?ps.map(postHTML).join(''):'<div class="card empty">這裡還很安靜，'+EMPTY[zone]+'</div>'}
+ if(sub==='talk'){h+=member()?'<div class="row"><button class="pri" data-newth>開新討論</button><span class="sm">適合需要大家一起想的事：成果展主題、系學會活動、課程建議…</span></div>':joinHTML('開討論');
+  h+=ths.length?threadsHTML(ths):'<div class="card empty">還沒有討論串。</div>'}
+ if(sub==='vote'){h+=member()?'<div class="row"><button class="pri" data-newpoll>發起投票</button><span class="sm">班服、聚餐地點、班會時間，投一下最快。</span></div>':joinHTML('發起投票');
+  h+=polls.length?polls.sort((a,b)=>(pollOpen(b)?1:0)-(pollOpen(a)?1:0)||b.t-a.t).map(pollHTML).join(''):'<div class="card empty">目前沒有投票。</div>'}
+ $('#panel').innerHTML=h}
+function myInbox(){const myTh=new Set(TH.filter(t=>t.by===me).map(t=>t.id)),out=[];
+ POSTS.forEach(p=>{if(p.to===me)out.push({by:p.by,t:p.t,text:p.text,k:ZONES[p.z]?.n})});
+ W.forEach(x=>{if(x.to===me)out.push({by:x.by,t:x.t,text:x.text,k:'生日祝福'})});
+ RP.forEach(r=>{if(myTh.has(r.thread)&&r.by!==me)out.push({by:r.by,t:r.t,text:r.text,k:'回覆你的討論：'+(TH.find(t=>t.id===r.thread)?.title||'')})});
+ return out.sort((a,b)=>b.t-a.t)}
+const seenInbox=()=>{try{return+localStorage.getItem('inboxSeen')||0}catch(e){return 0}};
+function renderHead(){const today=new Date().toDateString(),ps=Object.values(P);
+ $('#hstat').textContent=me?ps.length+' 位島民 · 今天上島 '+ps.filter(p=>new Date(p.seen||0).toDateString()===today).length+' 人':'請先登入';
+ const p=P[me];$('#meBtn').innerHTML=!me?'用 Google 登入':p?svgAv(p.av)+'<span>'+esc(p.nick)+'</span>':'登記島民';
+ $('#bellBtn').hidden=!member();$('#bellN').textContent=myInbox().filter(x=>x.t>seenInbox()&&x.by!==me).length;
+ const un=N.filter(x=>!(R[me]?.ids||[]).includes(x.id)).length;$('#bubble').classList.toggle('on',loaded&&member()&&un>0);$('#bubbleTx').textContent='公佈欄有 '+un+' 則公告你還沒蓋章'}
+function renderAll(){renderMap();renderPanel();renderHead();renderTeach();if(openTh)renderThread()}
+
+// ---------- 名片、祝福、收件匣 ----------
+function openPerson(id){const p=P[id];if(!p)return;const b=md(p.bd),stamps=(R[id]?.ids||[]).length,posts=POSTS.filter(x=>x.by===id).length;
+ $('#pBody').innerHTML='<div class="pc">'+svgAv(p.av)+'</div><h2 style="text-align:center">'+esc(p.nick)+(isBday(p)?'・本月壽星':'')+'</h2><p style="text-align:center;margin:0">'+esc(p.status||'')+'</p>'+
+ '<div class="card"><div>本名：<span id="realN">••••</span> <button class="chip" id="showN">查看本名</button></div><div>生日：'+b.m+'/'+b.d+'（'+sign(b.m,b.d)+'）</div>'+(p.line?'<div>LINE ID：'+esc(p.line)+'</div>':'')+'<div>現在在：'+esc(ZONES[p.zone]?.n||'校園廣場')+' · 最近上島 '+(p.seen?ago(p.seen):'—')+'</div><div>公告章 '+stamps+' 枚 · 發文 '+posts+' 篇</div></div>'+
+ '<div class="row">'+(id!==me&&member()?'<button class="pri" id="hiBtn">打招呼</button>':'')+(id!==me&&member()&&isBday(p)?'<button id="pwBtn">送生日祝福</button>':'')+(id===me?'<button class="pri" id="edBtn">編輯我的資料</button><button id="outBtn">登出</button>':'')+'<button data-close>關閉</button></div>';
+ $('#showN').onclick=()=>{$('#realN').textContent=p.name||'（未填）';$('#showN').remove()};
+ $('#hiBtn')&&($('#hiBtn').onclick=()=>{$('#pDlg').close();toId=id;if(zone==='party')zone='study';sub='feed';if(!ZONES[zone].tags.includes(tag))tag=ZONES[zone].tags[0];renderAll();setTimeout(()=>$('#cTx')?.focus(),50)});
+ $('#pwBtn')&&($('#pwBtn').onclick=()=>{$('#pDlg').close();openWish(id)});
+ $('#edBtn')&&($('#edBtn').onclick=()=>{$('#pDlg').close();openReg()});
+ $('#outBtn')&&($('#outBtn').onclick=()=>{$('#pDlg').close();F.signOut(auth)});
+ $('#pDlg').showModal()}
+function openWish(id){wishTo=id;$('#wH').textContent='送蛋糕給 '+nick(id);$('#wTx').value='';$('#wDlg').showModal()}
+$('#wForm').onsubmit=e=>{e.preventDefault();const t=$('#wTx').value.trim();if(!t)return;$('#wDlg').close();w(()=>F.addDoc(F.collection(db,'wishes'),{by:me,to:wishTo,text:t,t:Date.now()}),'蛋糕送到了！')};
+$('#bellBtn').onclick=()=>{const l=myInbox().filter(x=>x.by!==me);$('#iBody').innerHTML=l.length?l.slice(0,50).map(x=>'<div class="card post"><span class="av">'+svgAv(P[x.by]?.av)+'</span><div><div class="who"><b>'+esc(nick(x.by))+'</b> · '+esc(x.k)+' · '+ago(x.t)+'</div><p>'+esc(x.text)+'</p></div></div>').join(''):'<p class="empty">還沒有人找你，先去跟同學打聲招呼吧。</p>';$('#iDlg').showModal();try{localStorage.setItem('inboxSeen',Date.now())}catch(e){}renderHead()};
+
+// ---------- 註冊與頭像 ----------
+function renderAvOpts(){const sw=(k,arr)=>arr.map((c,i)=>'<button type="button" class="sw'+(draft[k]==i?' on':'')+'" data-k="'+k+'" data-i="'+i+'" style="background:'+c+'" aria-label="顏色 '+(i+1)+'"></button>').join('');
+ const tx=(k,arr)=>arr.map((t,i)=>'<button type="button" class="'+(draft[k]==i?'on':'')+'" data-k="'+k+'" data-i="'+i+'">'+t+'</button>').join('');
+ $('#avOpts').innerHTML='<p class="lbl">膚色</p><div class="opt">'+sw('s',SKIN)+'</div><p class="lbl">髮型</p><div class="opt">'+tx('h',HAIR)+'</div><p class="lbl">髮色</p><div class="opt">'+sw('hc',HC)+'</div><p class="lbl">眼睛</p><div class="opt">'+tx('e',EYES)+'</div><p class="lbl">衣服</p><div class="opt">'+sw('c',CL)+'</div><p class="lbl">配件</p><div class="opt">'+tx('a',ACC)+'</div>';
+ $('#avPrev').innerHTML=av(draft)}
+$('#avOpts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;draft[b.dataset.k]=+b.dataset.i;renderAvOpts()};
+async function openReg(){const p=P[me],r=n=>Math.random()*n|0;draft={...(p?.av||{s:r(5),h:r(4),hc:r(8),e:r(3),c:r(8),a:0})};
+ $('#regH').textContent=p?'編輯我的島民資料':'登記成為島民';$('#regSave').textContent=p?'儲存':'完成登島';
+ let pv={};try{const s=await F.getDoc(F.doc(db,'private',me));if(s.exists())pv=s.data()}catch(e){}
+ const set=(i,v)=>$(i).value=v||'';set('#fName',pv.name||p?.name);set('#fNick',p?.nick);set('#fBirth',pv.birth);set('#fLine',pv.line);set('#fPhone',pv.phone);set('#fEmail',pv.email||email);set('#fEcName',pv.ec?.name);set('#fEcRel',pv.ec?.rel);set('#fEcPhone',pv.ec?.phone);set('#fStatus',p?.status);
+ $('#fShowLine').checked=!!p?.line;renderAvOpts();$('#regDlg').showModal()}
+$('#regForm').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),birth=v('#fBirth');
+ const pub={nick:v('#fNick'),name:v('#fName'),bd:birth.slice(5),av:{...draft},status:v('#fStatus'),line:$('#fShowLine').checked?v('#fLine'):'',zone:P[me]?.zone||zone,seen:Date.now(),joined:P[me]?.joined||Date.now()};
+ const pv={name:v('#fName'),birth,line:v('#fLine'),phone:v('#fPhone'),email:v('#fEmail'),ec:{name:v('#fEcName'),rel:v('#fEcRel'),phone:v('#fEcPhone')},t:Date.now()};
+ $('#regSave').disabled=true;const was=member();await w(async()=>{await F.setDoc(F.doc(db,'profiles',me),pub);await F.setDoc(F.doc(db,'private',me),pv);$('#regDlg').close()},was?'資料更新了':'歡迎登島！');$('#regSave').disabled=false};
+
+// ---------- 投票 ----------
+function pOptRow(v=''){const d=document.createElement('div');d.className='row';d.innerHTML='<input class="po" maxlength="40" placeholder="選項" style="flex:1">'+'<button type="button" class="chip" aria-label="移除選項">✕</button>';d.querySelector('input').value=v;d.querySelector('button').onclick=()=>{if($('#pOpts').children.length>2)d.remove()};return d}
+function openPoll(){$('#pollForm').reset();$('#pOpts').replaceChildren(pOptRow(),pOptRow());$('#pollDlg').showModal()}
+$('#pAdd').onclick=()=>{if($('#pOpts').children.length<8)$('#pOpts').append(pOptRow())};
+$('#pollForm').onsubmit=e=>{e.preventDefault();const opts=[...document.querySelectorAll('.po')].map(i=>i.value.trim()).filter(Boolean);if(opts.length<2){toast('至少要兩個選項');return}
+ const end=$('#pEnd').value,closeAt=end?new Date(end).getTime():0;$('#pollDlg').close();
+ w(()=>F.addDoc(F.collection(db,'polls'),{by:me,z:zone,q:$('#pQ').value.trim(),opts,multi:$('#pMulti').checked,closeAt,closed:false,t:Date.now()}),'投票開始了')};
+function vote(pid,i){const p=POLLS.find(x=>x.id===pid);if(!p||!pollOpen(p))return;const ref=F.doc(db,'votes',pid+'_'+me),cur=VOTES.find(v=>v.poll===pid&&v.by===me)?.ch||[];
+ let ch=p.multi?(cur.includes(i)?cur.filter(x=>x!==i):[...cur,i]):(cur.includes(i)?[]:[i]);
+ w(()=>ch.length?F.setDoc(ref,{poll:pid,by:me,ch,t:Date.now()}):F.deleteDoc(ref))}
+
+// ---------- 討論串 ----------
+$('#thForm').onsubmit=e=>{e.preventDefault();$('#thDlg').close();w(()=>F.addDoc(F.collection(db,'threads'),{by:me,z:zone,title:$('#tTitle').value.trim(),body:$('#tBody').value.trim(),pin:false,lock:false,t:Date.now()}),'討論開好了')};
+function renderThread(){const t=TH.find(x=>x.id===openTh);if(!t){$('#tvDlg').close();openTh=null;return}
+ const rs=RP.filter(r=>r.thread===t.id).sort((a,b)=>a.t-b.t),can=t.by===me||admin,draftTx=$('#rTx')?.value||'';
+ $('#tvBody').innerHTML='<div class="who">'+esc(nick(t.by))+' · '+fmt(t.t)+' · '+esc(ZONES[t.z]?.n)+'</div><h2>'+esc(t.title)+'</h2><p class="body">'+esc(t.body)+'</p>'+
+ '<div class="acts">'+(admin?'<button data-pin>'+(t.pin?'取消置頂':'置頂')+'</button>':'')+(can?'<button data-lock>'+(t.lock?'解除鎖定':'鎖定討論')+'</button><button data-delth>刪除討論</button>':'')+'<button data-close>關閉</button></div>'+
+ '<div style="display:grid;gap:8px">'+(rs.length?rs.map((r,i)=>'<div class="card post"><button class="av" data-p="'+esc(r.by)+'">'+svgAv(P[r.by]?.av)+'</button><div><div class="who"><b>'+esc(nick(r.by))+'</b> · #'+(i+1)+' · '+ago(r.t)+(r.by===me||admin?' <button class="chip" data-delrp="'+esc(r.id)+'">刪除</button>':'')+'</div><p>'+esc(r.text)+'</p></div></div>').join(''):'<p class="empty">還沒有人回覆，說說你的想法吧。</p>')+'</div>'+
+ (t.lock?'<p class="sm">這個討論已鎖定。</p>':member()?'<textarea id="rTx" maxlength="500" placeholder="回覆…"></textarea><button class="pri" data-reply>回覆</button>':joinHTML('回覆'));
+ if($('#rTx'))$('#rTx').value=draftTx}
+function openThread(id){openTh=id;renderThread();if(!$('#tvDlg').open)$('#tvDlg').showModal()}
+$('#tvDlg').addEventListener('close',()=>openTh=null);
+
+// ---------- 導師後台 ----------
+function renderTeach(){$('#teach').classList.toggle('on',admin);if(!admin)return;const ids=Object.keys(P);
+ $('#readStat').innerHTML=N.length?N.map(x=>{const un=ids.filter(i=>!(R[i]?.ids||[]).includes(x.id));return'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(x.title)+'</b> — 已讀 '+(ids.length-un.length)+'/'+ids.length+' <button class="chip" data-ndel="'+esc(x.id)+'">撤下</button>'+(un.length?'<div class="sm">未蓋章：'+un.map(i=>esc(P[i].name+'（'+P[i].nick+'）')).join('、')+'</div>':'')+'</div>'}).join(''):'<p class="sm">還沒有公告。</p>';
+ $('#pollStat').innerHTML=POLLS.length?POLLS.map(p=>{const vb=new Set(VOTES.filter(v=>v.poll===p.id).map(v=>v.by)),un=ids.filter(i=>!vb.has(i));return'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(p.q)+'</b> — '+vb.size+'/'+ids.length+' 人已投'+(pollOpen(p)?'':'（已結束）')+(un.length&&pollOpen(p)?'<div class="sm">還沒投：'+un.map(i=>esc(P[i].nick)).join('、')+'</div>':'')+'</div>'}).join(''):'<p class="sm">還沒有投票。</p>';
+ const rows=Object.entries(PV);$('#contacts').innerHTML=rows.length?'<table><thead><tr><th>姓名</th><th>暱稱</th><th>生日</th><th>手機</th><th>信箱</th><th>LINE</th><th>緊急聯絡人</th></tr></thead><tbody>'+rows.map(([id,v])=>'<tr><td>'+esc(v.name)+'</td><td>'+esc(P[id]?.nick)+'</td><td>'+esc(v.birth)+'</td><td>'+esc(v.phone)+'</td><td>'+esc(v.email)+'</td><td>'+esc(v.line)+'</td><td>'+esc(v.ec?.name)+'（'+esc(v.ec?.rel)+'）'+esc(v.ec?.phone)+'</td></tr>').join('')+'</tbody></table>':'<p class="sm">還沒有同學登記。</p>'}
+$('#nForm').onsubmit=e=>{e.preventDefault();const f=e.target;w(async()=>{await F.addDoc(F.collection(db,'notices'),{title:$('#nTitle').value.trim(),body:$('#nBody').value.trim(),due:$('#nDue').value,t:Date.now()});f.reset()},'公告貼上去了')};
+$('#csvBtn').onclick=async()=>{const t=['姓名\t暱稱\t生日\t手機\t信箱\tLINE\t緊急聯絡人\t關係\t電話',...Object.entries(PV).map(([id,v])=>[v.name,P[id]?.nick,v.birth,v.phone,v.email,v.line,v.ec?.name,v.ec?.rel,v.ec?.phone].map(x=>String(x??'').replace(/\s+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast('已複製，可貼到試算表')}catch(err){toast('瀏覽器不允許複製')}};
+
+// ---------- 點擊事件 ----------
+document.addEventListener('click',e=>{const th=e.target.closest('[data-th]');if(th&&!e.target.closest('button')){openThread(th.dataset.th);return}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if('close'in d){t.closest('dialog')?.close();return}
+ if('login'in d){login();return}
+ if(d.p){openPerson(d.p);return}
+ if(d.z){go(d.z);return}
+ if(d.sub){sub=d.sub;renderPanel();return}
+ if('reg'in d){openReg();return}
+ if(d.tag){tag=d.tag;renderPanel();return}
+ if('unto'in d){toId=null;renderPanel();return}
+ if(d.wish){openWish(d.wish);return}
+ if(!member()&&(d.like||d.join||d.read||d.vote)){openReg();return}
+ if('send'in d){const tx=$('#cTx').value.trim();if(!tx)return;const p={by:me,z:zone,tag,text:tx,t:Date.now(),likes:[],joins:[]};if(toId)p.to=toId;const lk=$('#cLink')?.value.trim()||'';if(lk){if(!/^https:\/\//.test(lk)){toast('作品連結要以 https:// 開頭');return}p.link=lk}toId=null;
+  w(()=>F.addDoc(F.collection(db,'posts'),p),'送出了');return}
+ const pref=id=>F.doc(db,'posts',id),has=(id,k)=>(POSTS.find(p=>p.id===id)?.[k]||[]).includes(me);
+ if(d.like){w(()=>F.updateDoc(pref(d.like),{likes:has(d.like,'likes')?F.arrayRemove(me):F.arrayUnion(me)}));return}
+ if(d.join){w(()=>F.updateDoc(pref(d.join),{joins:has(d.join,'joins')?F.arrayRemove(me):F.arrayUnion(me)}));return}
+ if(d.delpost){w(()=>F.deleteDoc(pref(d.delpost)),'刪掉了');return}
+ if(d.read){w(()=>F.setDoc(F.doc(db,'reads',me),{ids:F.arrayUnion(d.read)},{merge:true}),'蓋章成功！');return}
+ if(d.ndel&&admin){w(()=>F.deleteDoc(F.doc(db,'notices',d.ndel)),'公告撤下了');return}
+ if('newpoll'in d){openPoll();return}
+ if(d.vote){vote(d.vote,+d.i);return}
+ if(d.endpoll){w(()=>F.updateDoc(F.doc(db,'polls',d.endpoll),{closed:true}),'投票結束');return}
+ if(d.delpoll){w(()=>F.deleteDoc(F.doc(db,'polls',d.delpoll)),'投票刪除了');return}
+ if('newth'in d){$('#thForm').reset();$('#thDlg').showModal();return}
+ const tref=()=>F.doc(db,'threads',openTh),cur=TH.find(x=>x.id===openTh);
+ if('pin'in d){w(()=>F.updateDoc(tref(),{pin:!cur.pin}));return}
+ if('lock'in d){w(()=>F.updateDoc(tref(),{lock:!cur.lock}));return}
+ if('delth'in d){const id=openTh;$('#tvDlg').close();w(()=>F.deleteDoc(F.doc(db,'threads',id)),'討論刪除了');return}
+ if(d.delrp){w(()=>F.deleteDoc(F.doc(db,'replies',d.delrp)));return}
+ if('reply'in d){const tx=$('#rTx').value.trim();if(!tx)return;$('#rTx').value='';w(()=>F.addDoc(F.collection(db,'replies'),{thread:openTh,by:me,text:tx,t:Date.now()}));return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-th]'))openThread(e.target.dataset.th)});
+$('#meBtn').onclick=()=>!me?login():member()?openPerson(me):openReg();
+$('#bubbleGo').onclick=()=>go('school');
+
+// ---------- 啟動 ----------
+async function login(){if(!F){toast('網站還沒設定好 Firebase');return}const pr=new F.GoogleAuthProvider();if(CFG.domain)pr.setCustomParameters({hd:CFG.domain});
+ try{await F.signInWithPopup(auth,pr)}catch(e){if(/popup/.test(e.code||''))F.signInWithRedirect(auth,pr);else toast('登入失敗：'+(e.code||''))}}
+function listen(){const q=(c,...x)=>F.query(F.collection(db,c),...x),on=(qq,fn)=>unsub.push(F.onSnapshot(qq,s=>{fn(s.docs.map(d=>({...d.data(),id:d.id})));renderAll()},err=>{console.error(err);toast('讀取資料失敗：'+err.code)}));
+ const ob=F.orderBy('t','desc');
+ on(q('profiles'),l=>{P=Object.fromEntries(l.map(x=>[x.id,x]));loaded=true;if(P[me]&&Date.now()-(P[me].seen||0)>36e5&&!listen.s){listen.s=1;w(()=>F.updateDoc(F.doc(db,'profiles',me),{seen:Date.now()}))}if(!P[me]&&!listen.r){listen.r=1;setTimeout(openReg,300)}});
+ on(q('posts',ob,F.limit(300)),l=>POSTS=l);on(q('notices',ob),l=>N=l);on(q('reads'),l=>R=Object.fromEntries(l.map(x=>[x.id,x])));
+ on(q('wishes',ob,F.limit(200)),l=>W=l);on(q('polls',ob,F.limit(100)),l=>POLLS=l);on(q('votes'),l=>VOTES=l);
+ on(q('threads',ob,F.limit(100)),l=>TH=l);on(q('replies',ob,F.limit(800)),l=>RP=l);
+ if(admin)on(q('private'),l=>PV=Object.fromEntries(l.map(x=>[x.id,x])))}
+(async()=>{try{const h=location.hash.slice(1);if(ZONES[h])zone=h}catch(e){}
+ renderAll();
+ if(!CFG.firebase.apiKey){$('#hstat').textContent='尚未設定 Firebase（見設定說明）';return}
+ try{const[a,u,s]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);F={...u,...s};
+  const app=a.initializeApp(CFG.firebase);auth=u.getAuth(app);db=s.getFirestore(app);
+  u.getRedirectResult(auth).catch(()=>{});
+  u.onAuthStateChanged(auth,user=>{unsub.forEach(f=>f());unsub=[];P={};POSTS=[];N=[];R={};W=[];POLLS=[];VOTES=[];TH=[];RP=[];PV={};loaded=false;listen.s=listen.r=0;
+   if(!user){me=null;admin=false;renderAll();return}
+   email=(user.email||'').toLowerCase();
+   if(CFG.domain&&!email.endsWith('@'+CFG.domain)){toast('請用 @'+CFG.domain+' 的學校信箱登入');u.signOut(auth);return}
+   me=user.uid;admin=CFG.admins.map(x=>x.toLowerCase()).includes(email);renderAll();listen()})}
+ catch(e){console.error(e);$('#hstat').textContent='連不上 Firebase，請檢查設定'}})();
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(renderMap,200)});
+</script>
+</body>
+</html>

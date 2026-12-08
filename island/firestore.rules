@@ -1,0 +1,92 @@
+rules_version = '2';
+// 數媒大一島民廣場 — Firestore 安全規則
+// 1. 把 admin() 裡的信箱換成你的導師 Google 信箱（要和 index.html 的 CFG.admins 一致）
+// 2. 若只限學校信箱，把 domainOK() 改成：return request.auth.token.email.matches('.*@ntub[.]edu[.]tw$');
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function domainOK() { return true; }
+    function authed() { return request.auth != null && domainOK(); }
+    function admin() { return request.auth != null && request.auth.token.email in ['你的導師Google信箱@gmail.com']; }
+    function me() { return request.auth.uid; }
+    function member() { return authed() && exists(/databases/$(database)/documents/profiles/$(request.auth.uid)); }
+    function byMe() { return request.resource.data.by == request.auth.uid; }
+    function ownedOrAdmin() { return resource.data.by == request.auth.uid || admin(); }
+    function onlyMeChanged(k) {
+      let a = request.resource.data.get(k, []).toSet();
+      let b = resource.data.get(k, []).toSet();
+      return a.difference(b).union(b.difference(a)).hasOnly([request.auth.uid]);
+    }
+    function pollOpen(p) { return p.closed == false && (p.closeAt == 0 || request.time.toMillis() < p.closeAt); }
+    function short(k, n) { return request.resource.data[k] is string && request.resource.data[k].size() <= n; }
+
+    // 公開名片：大家看得到，只有本人能改（導師可刪改）
+    match /profiles/{uid} {
+      allow read: if authed();
+      allow create, update: if (authed() && me() == uid && short('nick', 12)) || admin();
+      allow delete: if admin();
+    }
+    // 私密資料：手機、信箱、緊急聯絡人 — 只有本人與導師
+    match /private/{uid} {
+      allow read: if (authed() && me() == uid) || admin();
+      allow create, update: if authed() && me() == uid;
+      allow delete: if admin();
+    }
+    // 動態貼文：本人發、本人或導師刪；別人只能加減自己的拍拍與 +1
+    match /posts/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && short('text', 300);
+      allow update: if member()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'joins'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['likes']) || onlyMeChanged('likes'))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['joins']) || onlyMeChanged('joins'));
+      allow delete: if ownedOrAdmin();
+    }
+    // 公告：只有導師能發
+    match /notices/{id} {
+      allow read: if authed();
+      allow write: if admin();
+    }
+    // 公告蓋章紀錄：每人一份
+    match /reads/{uid} {
+      allow read: if authed();
+      allow write: if authed() && me() == uid;
+    }
+    // 生日祝福
+    match /wishes/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && short('text', 120);
+      allow delete: if ownedOrAdmin();
+    }
+    // 投票題目：島民都能發起；發起人或導師可結束、刪除
+    match /polls/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && request.resource.data.closed == false
+        && request.resource.data.opts.size() >= 2 && request.resource.data.opts.size() <= 8;
+      allow update, delete: if ownedOrAdmin();
+    }
+    // 選票：文件 id = 投票id_使用者uid，一人一票，結束後不能改
+    match /votes/{id} {
+      allow read: if authed();
+      allow create, update: if member() && byMe()
+        && id == request.resource.data.poll + '_' + request.auth.uid
+        && pollOpen(get(/databases/$(database)/documents/polls/$(request.resource.data.poll)).data);
+      allow delete: if resource.data.by == request.auth.uid || admin();
+    }
+    // 討論串
+    match /threads/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && short('title', 60) && request.resource.data.pin == false;
+      allow update: if admin() || (resource.data.by == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lock', 'title', 'body']));
+      allow delete: if ownedOrAdmin();
+    }
+    // 回覆：討論鎖定後不能再回
+    match /replies/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && short('text', 500)
+        && get(/databases/$(database)/documents/threads/$(request.resource.data.thread)).data.lock == false;
+      allow delete: if ownedOrAdmin();
+    }
+  }
+}
