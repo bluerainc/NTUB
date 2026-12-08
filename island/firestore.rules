@@ -88,5 +88,56 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/threads/$(request.resource.data.thread)).data.lock == false;
       allow delete: if ownedOrAdmin();
     }
+
+    // ===== 運動場遊戲 =====
+    function hr() { return math.floor(request.time.toMillis() / 3600000); }
+    function cdPath() { return /databases/$(database)/documents/wallCd/$(request.auth.uid); }
+    function cdBumped() {
+      return existsAfter(cdPath()) && getAfter(cdPath()).data.h == hr()
+        && (!exists(cdPath()) || getAfter(cdPath()).data.n != get(cdPath()).data.n || getAfter(cdPath()).data.h != get(cdPath()).data.h);
+    }
+    // 像素牆：導師開主題；島民每次只能改一格，且要同時扣自己的每小時額度
+    match /walls/{wid} {
+      allow read: if authed();
+      allow create, delete: if admin();
+      allow update: if admin() || (member() && resource.data.open == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['px'])
+        && request.resource.data.px.diff(resource.data.px).affectedKeys().size() == 1
+        && cdBumped());
+    }
+    // 每小時額度：每人每小時最多 8 格
+    match /wallCd/{uid} {
+      allow read: if authed() && request.auth.uid == uid;
+      allow create, update: if authed() && request.auth.uid == uid
+        && request.resource.data.h == hr()
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 8
+        && (((resource == null || resource.data.h != request.resource.data.h) && request.resource.data.n == 1)
+          || (resource != null && resource.data.h == request.resource.data.h && request.resource.data.n == resource.data.n + 1));
+    }
+    // 色感挑戰：每人一筆本週最佳
+    match /colorScores/{uid} {
+      allow read: if authed();
+      allow write: if member() && request.auth.uid == uid
+        && request.resource.data.best is int && request.resource.data.best >= 0 && request.resource.data.best <= 100
+        && request.resource.data.w is string;
+    }
+    // 塗鴉傳話：每次只能接一棒，最後一棒必須是自己
+    match /chains/{cid} {
+      allow read: if authed();
+      allow create: if member() && byMe() && request.resource.data.st == 'open'
+        && request.resource.data.steps.size() == 1 && request.resource.data.steps[0].by == request.auth.uid;
+      allow update: if member()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['steps', 'lock', 'st'])
+        && ((request.resource.data.steps.size() == resource.data.steps.size() + 1
+              && request.resource.data.steps[request.resource.data.steps.size() - 1].by == request.auth.uid
+              && (request.resource.data.st == 'open' || request.resource.data.steps.size() >= resource.data.len))
+          || (request.resource.data.steps == resource.data.steps && request.resource.data.st == resource.data.st));
+      allow delete: if ownedOrAdmin();
+    }
+    match /chainImgs/{iid} {
+      allow read: if authed();
+      allow create: if member() && byMe() && request.resource.data.d is string && request.resource.data.d.size() < 400000;
+      allow delete: if admin();
+    }
   }
 }
