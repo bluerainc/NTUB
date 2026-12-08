@@ -89,6 +89,15 @@ service cloud.firestore {
       allow delete: if ownedOrAdmin();
     }
 
+    // 貼文留言：島民可留言；留言者、貼文作者或導師可刪
+    match /comments/{id} {
+      allow read: if authed();
+      allow create: if member() && byMe() && short('text', 300)
+        && exists(/databases/$(database)/documents/posts/$(request.resource.data.post));
+      allow delete: if ownedOrAdmin()
+        || get(/databases/$(database)/documents/posts/$(resource.data.post)).data.by == request.auth.uid;
+    }
+
     // ===== 運動場遊戲 =====
     function hr() { return math.floor(request.time.toMillis() / 3600000); }
     function cdPath() { return /databases/$(database)/documents/wallCd/$(request.auth.uid); }
