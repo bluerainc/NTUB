@@ -89,6 +89,11 @@ service cloud.firestore {
       allow delete: if ownedOrAdmin();
     }
 
+    // 校園廣場資訊（課表、常用連結）：大家看得到，只有導師能改
+    match /info/{id} {
+      allow read: if authed();
+      allow write: if admin();
+    }
     // 貼文留言：島民可留言；留言者、貼文作者或導師可刪
     match /comments/{id} {
       allow read: if authed();

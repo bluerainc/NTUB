@@ -53,7 +53,7 @@ textarea{min-height:80px;resize:vertical}
 .av{width:44px;height:52px;cursor:pointer;background:none;box-shadow:none;padding:0;min-height:0;border-radius:0}.av svg{width:100%;height:100%}
 .who{font-size:14px;color:var(--mute)}.who b{color:var(--ink);font-weight:400;font-size:16px}
 .post p,.body{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.tag{font-size:12px;border-radius:8px;padding:1px 8px;background:var(--line)}
+.tag{white-space:nowrap;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--line)}
 .tag.揪團{background:#ffd9cf;color:#a33b26}.tag.宣告{background:#fff0b3;color:#7a5a00}.tag.問作業{background:#d6efe9;color:#1f6d62}.tag.揪吃飯,.tag.活動{background:#ffd9cf;color:#a33b26}.tag.作品,.tag.推薦{background:#e3e6ff;color:#3946a8}.tag.求回饋,.tag.組隊{background:#d6efe9;color:#1f6d62}.lnk{color:var(--teal)}.tag.置頂{background:var(--coral);color:#fff}.tag.已結束,.tag.已鎖定{background:#ddd;color:#555}
 .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.acts button{min-height:36px;padding:0 12px;font-size:14px}.acts .on{background:var(--teal);color:#fff;box-shadow:0 3px 0 #2c8478}
 .mini{display:inline-flex}.mini svg{width:22px;height:26px;margin-right:-4px}
@@ -82,7 +82,7 @@ dialog::backdrop{background:#2a3a2c88}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .priv{background:#fff0b3;color:#5c4400;border-radius:12px;padding:8px 12px;font-size:14px;margin:0}
 .pc{text-align:center}.pc svg{width:150px;height:180px;background:#f6efe2;border-radius:24px}
-.tm{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--tc);color:#fff;vertical-align:2px}.tb{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:6px;font-size:14px}.tbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tbar i{display:block;height:100%;border-radius:7px;transition:width .5s}.tb b{text-align:right}.wallbox{max-width:520px;margin:10px auto}#wallCv{width:100%;aspect-ratio:1;display:block;border-radius:8px;border:2px solid var(--line);touch-action:manipulation;cursor:crosshair;image-rendering:pixelated}.pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.pcl{width:36px;min-height:36px;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #0003}.pcl.on{box-shadow:0 0 0 3px var(--coral)}.cggrid{display:grid;gap:5px;max-width:420px;margin:10px auto;aspect-ratio:1}.cggrid button{min-height:0;padding:0;border-radius:8px;box-shadow:none;aspect-ratio:1}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.lb{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lbb{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;border-bottom:1px solid var(--line)}.lbr{width:1.6em;text-align:center;font-weight:800}#pad{width:100%;aspect-ratio:4/3;background:#fff;border-radius:10px;border:2px solid var(--line);touch-action:none;display:block}.chimg img{width:100%;border-radius:10px;border:2px solid var(--line);display:block}.big{font-size:20px}.chseq{display:grid;gap:12px}.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.wgal figure{margin:0}.wgal canvas{width:100%;border-radius:8px;border:2px solid var(--line);image-rendering:pixelated;display:block}.wgal figcaption{font-size:13px;color:var(--mute);margin-top:4px}.flash{animation:flash 1.6s}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--yel)}}#pMore .lbb{border-bottom:1px solid var(--line)}.soc{border:2px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:8px;margin:0}.soc legend{font-size:14px;color:var(--mute);padding:0 4px}.socr{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px;align-items:center}.sw2{font-size:13px;white-space:nowrap;display:flex;gap:4px;align-items:center}.sw2 input{width:auto!important;min-height:0!important}@media(max-width:600px){.socr{grid-template-columns:minmax(0,1fr) auto}.socr>label:first-child{grid-column:1/-1}}.sl{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;text-decoration:none;color:#fff;box-shadow:none;border:0}.sl.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.sl.fb{background:#1877f2}.sl.dc{background:#5865f2;color:#fff}.gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gtile{display:grid;justify-items:center;gap:2px;padding:12px 8px 10px;min-height:0;border-radius:20px;background:var(--gb);color:#3a2e22;box-shadow:0 4px 0 color-mix(in srgb,var(--gi) 35%,transparent);border:3px solid transparent;text-align:center;transition:transform .15s}.gtile:hover{transform:translateY(-3px)}.gtile svg{filter:drop-shadow(0 2px 0 #0002)}.gtile.on{border-color:var(--gi);background:#fff}.gtn{font-size:17px;color:var(--gi);font-weight:800}.gtd{font-size:12px;line-height:1.35;color:#5a4a3a}.gh{display:flex;align-items:center;gap:8px}@media(max-width:480px){.gtd{display:none}.gtile svg{width:56px;height:56px}}.whob{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px 0 6px;font-size:13px;background:transparent;box-shadow:none;color:var(--mute)}.whob:hover{background:var(--line)}.cms{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:8px}.cm{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}.cmb{background:var(--paper);border-radius:14px;padding:6px 12px;overflow-wrap:anywhere}.cmb .sm{font-size:12px}.cmdel{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline}.cmmore{all:unset;cursor:pointer;font-size:14px;color:var(--mute)}.cmin{display:flex;gap:8px}.cmin input{flex:1;min-height:40px;border:2px solid var(--line);border-radius:99px;padding:0 14px;background:var(--paper);font-size:16px}.hsb{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}.hsb:focus-visible{outline:2px solid #fff;outline-offset:2px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.tm{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--tc);color:#fff;vertical-align:2px}.tb{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:6px;font-size:14px}.tbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tbar i{display:block;height:100%;border-radius:7px;transition:width .5s}.tb b{text-align:right}.wallbox{max-width:520px;margin:10px auto}#wallCv{width:100%;aspect-ratio:1;display:block;border-radius:8px;border:2px solid var(--line);touch-action:manipulation;cursor:crosshair;image-rendering:pixelated}.pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.pcl{width:36px;min-height:36px;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #0003}.pcl.on{box-shadow:0 0 0 3px var(--coral)}.cggrid{display:grid;gap:5px;max-width:420px;margin:10px auto;aspect-ratio:1}.cggrid button{min-height:0;padding:0;border-radius:8px;box-shadow:none;aspect-ratio:1}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.lb{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lbb{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;border-bottom:1px solid var(--line)}.lbr{width:1.6em;text-align:center;font-weight:800}#pad{width:100%;aspect-ratio:4/3;background:#fff;border-radius:10px;border:2px solid var(--line);touch-action:none;display:block}.chimg img{width:100%;border-radius:10px;border:2px solid var(--line);display:block}.big{font-size:20px}.chseq{display:grid;gap:12px}.wgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.wgal figure{margin:0}.wgal canvas{width:100%;border-radius:8px;border:2px solid var(--line);image-rendering:pixelated;display:block}.wgal figcaption{font-size:13px;color:var(--mute);margin-top:4px}.flash{animation:flash 1.6s}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--yel)}}#pMore .lbb{border-bottom:1px solid var(--line)}.soc{border:2px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:8px;margin:0}.soc legend{font-size:14px;color:var(--mute);padding:0 4px}.socr{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px;align-items:center}.sw2{font-size:13px;white-space:nowrap;display:flex;gap:4px;align-items:center}.sw2 input{width:auto!important;min-height:0!important}@media(max-width:600px){.socr{grid-template-columns:minmax(0,1fr) auto}.socr>label:first-child{grid-column:1/-1}}.sl{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;text-decoration:none;color:#fff;box-shadow:none;border:0}.sl.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.sl.fb{background:#1877f2}.sl.dc{background:#5865f2;color:#fff}.gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gtile{display:grid;justify-items:center;gap:2px;padding:12px 8px 10px;min-height:0;border-radius:20px;background:var(--gb);color:#3a2e22;box-shadow:0 4px 0 color-mix(in srgb,var(--gi) 35%,transparent);border:3px solid transparent;text-align:center;transition:transform .15s}.gtile:hover{transform:translateY(-3px)}.gtile svg{filter:drop-shadow(0 2px 0 #0002)}.gtile.on{border-color:var(--gi);background:#fff}.gtn{font-size:17px;color:var(--gi);font-weight:800}.gtd{font-size:12px;line-height:1.35;color:#5a4a3a}.gh{display:flex;align-items:center;gap:8px}@media(max-width:480px){.gtd{display:none}.gtile svg{width:56px;height:56px}}.whob{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px 0 6px;font-size:13px;background:transparent;box-shadow:none;color:var(--mute)}.whob:hover{background:var(--line)}.cms{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:8px}.cm{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}.cmb{background:var(--paper);border-radius:14px;padding:6px 12px;overflow-wrap:anywhere}.cmb .sm{font-size:12px}.cmdel{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline}.cmmore{all:unset;cursor:pointer;font-size:14px;color:var(--mute)}.cmin{display:flex;gap:8px}.cmin input{flex:1;min-height:40px;border:2px solid var(--line);border-radius:99px;padding:0 14px;background:var(--paper);font-size:16px}.hsb{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}.hsb:focus-visible{outline:2px solid #fff;outline-offset:2px}.term{display:inline-block;font-size:.55em;background:#fff;color:#a8744a;border-radius:8px;padding:1px 8px;margin-right:8px;vertical-align:.25em;font-weight:800}.wx{display:flex;align-items:center;gap:6px;background:#ffffff26;border:2px solid #ffffff55;border-radius:14px;padding:2px 12px 2px 6px;color:#fff;box-shadow:none;min-height:0}.wx svg{width:40px;height:40px;flex:none}.wx b{font-size:22px;font-weight:800}.wx span{font-size:12px;line-height:1.2;text-align:left}@media(max-width:600px){.wx{padding:1px 10px 1px 4px}.wx svg{width:30px;height:30px}.wx b{font-size:16px}}.wxtip{background:var(--yel);color:#4a3826;border-radius:14px;padding:8px 14px;margin:0;font-weight:800}.wxdays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wxd{background:var(--card);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 3px 0 var(--line)}.wxd svg{width:64px;height:64px}.wxd b{display:block}.wxd .sm{display:block}.sched{overflow-x:auto}.sched table{min-width:520px}.sched th{background:var(--paper);text-align:center}.sched td{white-space:normal;vertical-align:top;font-size:13px;min-width:70px}.sched td.tdy,.sched th.tdy{background:color-mix(in srgb,var(--yel) 35%,var(--card))}.sched .cn{font-weight:800;font-size:13px;line-height:1.3}.sched td.has{background:color-mix(in srgb,var(--teal) 9%,transparent)}.sched td.has.tdy{background:color-mix(in srgb,var(--yel) 45%,var(--card))}.sched td:first-child{white-space:nowrap;color:var(--mute);text-align:center}.lnks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.lnks a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--paper);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.lnks a:hover{border-color:var(--teal)}.lnks i{font-style:normal;color:var(--teal);font-weight:800}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}.toast.on{opacity:1}
 .gate{text-align:center;padding:30px 16px}.gate h2{font-size:30px;margin-bottom:8px}
 @media(max-width:600px){.avb{grid-template-columns:minmax(0,1fr)}.avb>svg{margin:0 auto}.thr{grid-template-columns:36px minmax(0,1fr)}.thr .cnt{grid-column:2;justify-self:start}}
 </style>
@@ -92,6 +92,7 @@ dialog::backdrop{background:#2a3a2c88}
 <header><div class="wrap">
   <div class="sign" id="signTx">數媒大一 島民廣場</div>
   <div class="clock" id="clock" aria-live="off"><span id="ckD"></span><b id="ckT"></b></div>
+  <button class="wx" id="wxBtn" hidden aria-label="天氣預報"></button>
   <div class="hstat" id="hstat">正在登島…</div>
   <div class="me"><button class="bell" id="bellBtn" hidden>留言 <b id="bellN">0</b></button><button id="meBtn">用 Google 登入</button></div>
 </div></header>
@@ -114,6 +115,13 @@ dialog::backdrop{background:#2a3a2c88}
       <label>截止日（可空白）<input id="nDue" type="date"></label>
       <button class="pri" type="submit">貼到公佈欄</button>
     </form></div>
+  <div class="card"><h3>校園廣場：課表與常用連結</h3>
+    <form id="schForm" class="f" style="display:grid;gap:8px;margin-top:8px">
+      <label>課表（從 Excel 或學校課表整個複製貼上；第一列是星期，第一欄是節次；同一格要換行請打「／」）<textarea id="schTx" rows="8" placeholder="節次	一	二	三	四	五&#10;1 08:10	國文／A301	…"></textarea></label>
+      <label>課表備註（可空白）<input id="schNote" maxlength="80" placeholder="例如：週三下午是班會時間"></label>
+      <label>常用連結（一行一個：名稱 | 網址；空白就用預設連結）<textarea id="lnkTx" rows="6"></textarea></label>
+      <button class="pri" type="submit">儲存到校園廣場</button>
+    </form></div>
   <div class="card"><h3>遊戲運動場・像素牆</h3><p class="sm" id="wallNow"></p><form id="wForm2" class="f row" style="margin-top:8px"><input id="wTheme" placeholder="本週主題，例如：班服設計" required maxlength="30" style="flex:1"><button class="pri" type="submit">開新主題牆</button><button type="button" data-wallclose>結束目前這面牆</button></form></div>
   <div class="card"><h3>公告已讀狀況</h3><div id="readStat"></div></div>
   <div class="card"><h3>投票參與狀況</h3><div id="pollStat"></div></div>
@@ -130,12 +138,16 @@ dialog::backdrop{background:#2a3a2c88}
     <label>生日<input id="fBirth" type="date" required></label>
     <label>LINE ID<input id="fLine" maxlength="40"></label>
     <label>手機<input id="fPhone" type="tel" pattern="09[0-9]{8}" placeholder="09xxxxxxxx" required></label>
-    <label>信箱<input id="fEmail" type="email" required></label>
+    <label>常用信箱（老師寄信用）<input id="fEmail" type="email" required></label>
     <label>緊急聯絡人<input id="fEcName" required maxlength="20"></label>
     <label>關係<input id="fEcRel" placeholder="例如：母親" required maxlength="10"></label>
     <label>緊急聯絡人電話<input id="fEcPhone" type="tel" required maxlength="20"></label>
     <label>一句話狀態<input id="fStatus" maxlength="30" placeholder="例如：期末要活下去"></label>
   </div>
+  <fieldset class="soc"><legend>畢業學校（找找看誰跟你同校）</legend>
+    <div class="grid2"><label>高中職校名<input id="fHS" maxlength="30" placeholder="例如：復興商工"></label><label>科別／班群<input id="fHSD" maxlength="20" placeholder="例如：廣告設計科"></label></div>
+    <label class="sw2"><input type="checkbox" id="sHS" checked> 給同學看</label>
+  </fieldset>
   <label class="row"><input type="checkbox" id="fShowLine" style="width:auto;min-height:0"> 讓同學看到我的 LINE ID</label>
   <fieldset class="soc"><legend>社群帳號（選填，多一個認識彼此的管道）</legend>
     <div class="socr"><label for="fIG">Instagram</label><input id="fIG" maxlength="60" placeholder="帳號，例如 ntub_dmd"><label class="sw2"><input type="checkbox" id="sIG" checked> 給同學看</label></div>
@@ -167,6 +179,7 @@ dialog::backdrop{background:#2a3a2c88}
 <dialog id="tvDlg"><div class="dl" id="tvBody"></div></dialog>
 <dialog id="chDlg"><div class="dl"><h2 id="chTitle">塗鴉傳話</h2><div id="chBody" style="display:grid;gap:10px"></div></div></dialog>
 <dialog id="whoDlg"><div class="dl"><h2 id="whoTitle"></h2><div id="whoBody"></div><button data-close>關閉</button></div></dialog>
+<dialog id="wxDlg"><div class="dl"><h2>桃園校區天氣</h2><p class="wxtip" id="wxTip"></p><div class="wxdays" id="wxDays"></div><p class="sm">每 30 分鐘更新 · 天氣資料：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p><button data-close>關閉</button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -175,6 +188,10 @@ const CFG={
   firebase:{apiKey:"AIzaSyB_QIhmEr7YEy-0tPB4AWoNGDqrJi0jWWU",authDomain:"ntub-dmd-island.firebaseapp.com",projectId:"ntub-dmd-island",appId:"1:328729693357:web:5bf641c9e48dfc46a08a24"},
   admins:["bluerain@ntub.edu.tw"],   // 導師（可多位），要和 firestore.rules 裡一致
   domain:"",                                  // 只限學校信箱登入時填，例如 "ntub.edu.tw"；空白＝任何 Google 帳號
+  // 學期依日期自動判斷（依北商行事曆）：8/1 起上學期、2/1 起下學期
+  // 例：2026/8/1–2027/1/31 → 115-1；2027/2/1–7/31 → 115-2；2027/8/1 起 → 116-1
+  get term(){const d=new Date(Date.now()+8*3600e3),y=d.getUTCFullYear(),m=d.getUTCMonth()+1;
+    const ay=(m>=8?y:y-1)-1911;return ay+'-'+(m>=8||m<2?1:2)},
   title:"數媒大一 島民廣場"
 };
 /* ============================================ */
@@ -268,7 +285,7 @@ const M=new Date().getMonth()+1;
 const ago=t=>{const s=(Date.now()-t)/1e3;if(s<60)return'剛剛';if(s<3600)return(s/60|0)+' 分鐘前';if(s<86400)return(s/3600|0)+' 小時前';const d=new Date(t);return(d.getMonth()+1)+'/'+d.getDate()};
 const fmt=t=>{const d=new Date(t);return(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
-document.title=CFG.title;$('#signTx').textContent=CFG.title;
+document.title=CFG.term+' '+CFG.title;$('#signTx').innerHTML='<small class="term">'+esc(CFG.term)+'</small>'+esc(CFG.title);
 
 // LINE 內建瀏覽器提示
 if(/\bLine\//i.test(navigator.userAgent)){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');$('#lineOpen').href=u.toString();$('#lineTip').classList.add('on')}
@@ -331,7 +348,7 @@ function renderPanel(){if(hold)return;const z=ZONES[zone],polls=POLLS.filter(p=>
  if(!me){$('#panel').innerHTML=h+'<div class="card gate"><h2>歡迎來到班上的小島</h2><p>用 Google 帳號登入，就能看公告、投票、揪團和同學聊天。</p><button class="pri" data-login>用 Google 登入</button></div>';return}
  if(!loaded){$('#panel').innerHTML=h+'<div class="card empty">正在把島上的消息搬過來…</div>';return}
  h+='<div class="sub">'+[['feed','動態'],['talk','討論 '+ths.length],['vote','投票'+(openPolls?' · '+openPolls+' 進行中':'')]].map(([k,t])=>'<button data-sub="'+k+'" class="'+(k==sub?'on':'')+'">'+t+'</button>').join('')+'</div>'+(zone==='sport'?gameTilesHTML():'');
- if(sub==='feed'){if(zone==='school')h+=noticesHTML();if(zone==='gallery')h+=galleryHTML();if(zone==='party')h+=partyHTML();h+=composeHTML();const ps=POSTS.filter(p=>p.z===zone).slice(0,60);
+ if(sub==='feed'){if(zone==='school')h+=schedHTML()+linksHTML()+noticesHTML();if(zone==='gallery')h+=galleryHTML();if(zone==='party')h+=partyHTML();h+=composeHTML();const ps=POSTS.filter(p=>p.z===zone).slice(0,60);
   h+=ps.length?ps.map(postHTML).join(''):'<div class="card empty">這裡還很安靜，'+EMPTY[zone]+'</div>'}
  if(sub==='talk'){h+=member()?'<div class="row"><button class="pri" data-newth>開新討論</button><span class="sm">適合需要大家一起想的事：成果展主題、系學會活動、課程建議…</span></div>':joinHTML('開討論');
   h+=ths.length?threadsHTML(ths):'<div class="card empty">還沒有討論串。</div>'}
@@ -358,7 +375,7 @@ function renderAll(){renderMap();applyZoom();renderPanel();renderHead();renderTe
 // ---------- 名片、祝福、收件匣 ----------
 function openPerson(id){const p=P[id];if(!p)return;const b=md(p.bd),stamps=(R[id]?.ids||[]).filter(n=>N.some(x=>x.id===n)).length,posts=POSTS.filter(x=>x.by===id).length+TH.filter(x=>x.by===id).length+RP.filter(x=>x.by===id).length+CM.filter(x=>x.by===id).length;
  $('#pBody').innerHTML='<div class="pc">'+svgAv(p.av)+'</div><h2 style="text-align:center">'+esc(p.nick)+(isBday(p)?'・本月壽星':'')+'</h2><p style="text-align:center;margin:0">'+teamTag(id)+'</p><p style="text-align:center;margin:0">'+esc(p.status||'')+'</p>'+
- '<div class="card"><div>本名：<span id="realN">••••</span> <button class="chip" id="showN">查看本名</button></div><div>生日：'+b.m+'/'+b.d+'（'+sign(b.m,b.d)+'）</div>'+(p.line?'<div>LINE ID：'+esc(p.line)+'</div>':'')+socialHTML(p)+'<div>現在在：'+esc(ZONES[p.zone]?.n||'校園廣場')+' · 最近上島 '+(p.seen?ago(p.seen):'—')+'</div><div class="row" style="margin-top:6px"><button class="chip" id="pStampBtn">公告章 '+stamps+' 枚</button><button class="chip" id="pPostBtn">發言 '+posts+' 則</button></div><div id="pMore"></div></div>'+
+ '<div class="card"><div>本名：<span id="realN">••••</span> <button class="chip" id="showN">查看本名</button></div><div>生日：'+b.m+'/'+b.d+'（'+sign(b.m,b.d)+'）</div>'+(p.hs?'<div>畢業：'+esc(p.hs)+(p.hsd?' '+esc(p.hsd):'')+(id!==me&&sameHS(p,P[me])?' <span class="tag 揪團">跟你同校！</span>':'')+'</div>':'')+(p.line?'<div>LINE ID：'+esc(p.line)+'</div>':'')+socialHTML(p)+'<div>現在在：'+esc(ZONES[p.zone]?.n||'校園廣場')+' · 最近上島 '+(p.seen?ago(p.seen):'—')+'</div><div class="row" style="margin-top:6px"><button class="chip" id="pStampBtn">公告章 '+stamps+' 枚</button><button class="chip" id="pPostBtn">發言 '+posts+' 則</button></div><div id="pMore"></div></div>'+
  '<div class="row">'+(id!==me&&member()?'<button class="pri" id="hiBtn">打招呼</button>':'')+(id!==me&&member()&&isBday(p)?'<button id="pwBtn">送生日祝福</button>':'')+(id===me?'<button class="pri" id="edBtn">編輯我的資料</button><button id="outBtn">登出</button>':'')+'<button data-close>關閉</button></div>';
  $('#pPostBtn').onclick=()=>personPosts(id);$('#pStampBtn').onclick=()=>personStamps(id);
  $('#showN').onclick=()=>{$('#realN').textContent=p.name||'（未填）';$('#showN').remove()};
@@ -385,11 +402,12 @@ async function openReg(){const p=P[me],r=n=>Math.random()*n|0;draft=p?.av?normAv
  $('#regH').textContent=p?'編輯我的島民資料':'登記成為島民';$('#regSave').textContent=p?'儲存':'完成登島';
  let pv={};try{const s=await F.getDoc(F.doc(db,'private',me));if(s.exists())pv=s.data()}catch(e){}
  const set=(i,v)=>$(i).value=v||'';set('#fName',pv.name||p?.name);set('#fNick',p?.nick);set('#fBirth',pv.birth);set('#fLine',pv.line);set('#fPhone',pv.phone);set('#fEmail',pv.email||email);set('#fEcName',pv.ec?.name);set('#fEcRel',pv.ec?.rel);set('#fEcPhone',pv.ec?.phone);set('#fStatus',p?.status);
- $('#fShowLine').checked=!!p?.line;set('#fIG',pv.ig);set('#fFB',pv.fb);set('#fDC',pv.dc);if(p){$('#sIG').checked=!!p.ig||!pv.ig;$('#sFB').checked=!!p.fb||!pv.fb;$('#sDC').checked=!!p.dc||!pv.dc}renderAvOpts();$('#regDlg').showModal()}
+ $('#fShowLine').checked=!!p?.line;set('#fHS',pv.hs);set('#fHSD',pv.hsd);if(p)$('#sHS').checked=!!p.hs||!pv.hs;set('#fIG',pv.ig);set('#fFB',pv.fb);set('#fDC',pv.dc);if(p){$('#sIG').checked=!!p.ig||!pv.ig;$('#sFB').checked=!!p.fb||!pv.fb;$('#sDC').checked=!!p.dc||!pv.dc}renderAvOpts();$('#regDlg').showModal()}
 $('#regForm').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),birth=v('#fBirth');
  const ig=cleanIG(v('#fIG')),fb=cleanFB(v('#fFB')),dc=v('#fDC').replace(/^@/,'');
- const pub={ig:$('#sIG').checked?ig:'',fb:$('#sFB').checked?fb:'',dc:$('#sDC').checked?dc:'',nick:v('#fNick'),name:v('#fName'),bd:birth.slice(5),av:normAv(draft),status:v('#fStatus'),line:$('#fShowLine').checked?v('#fLine'):'',zone:P[me]?.zone||zone,seen:Date.now(),joined:P[me]?.joined||Date.now(),team:teamOf(me)>=0?P[me].team:pickTeam()};
- const pv={ig,fb,dc,name:v('#fName'),birth,line:v('#fLine'),phone:v('#fPhone'),email:v('#fEmail'),ec:{name:v('#fEcName'),rel:v('#fEcRel'),phone:v('#fEcPhone')},t:Date.now()};
+ const hs=v('#fHS'),hsd=v('#fHSD'),shs=$('#sHS').checked;
+ const pub={hs:shs?hs:'',hsd:shs?hsd:'',ig:$('#sIG').checked?ig:'',fb:$('#sFB').checked?fb:'',dc:$('#sDC').checked?dc:'',nick:v('#fNick'),name:v('#fName'),bd:birth.slice(5),av:normAv(draft),status:v('#fStatus'),line:$('#fShowLine').checked?v('#fLine'):'',zone:P[me]?.zone||zone,seen:Date.now(),joined:P[me]?.joined||Date.now(),team:teamOf(me)>=0?P[me].team:pickTeam()};
+ const pv={hs,hsd,ig,fb,dc,name:v('#fName'),birth,line:v('#fLine'),phone:v('#fPhone'),email:v('#fEmail'),ec:{name:v('#fEcName'),rel:v('#fEcRel'),phone:v('#fEcPhone')},t:Date.now()};
  $('#regSave').disabled=true;const was=member();await w(async()=>{await F.setDoc(F.doc(db,'profiles',me),pub);await F.setDoc(F.doc(db,'private',me),pv);$('#regDlg').close()},was?'資料更新了':'歡迎登島！');$('#regSave').disabled=false};
 
 // ---------- 投票 ----------
@@ -417,13 +435,17 @@ $('#tvDlg').addEventListener('close',()=>openTh=null);
 $('#chDlg').addEventListener('close',()=>{if(hold&&!cg){hold=false;drawing=null;renderPanel()}});
 
 // ---------- 導師後台 ----------
-function renderTeach(){$('#teach').classList.toggle('on',admin);if(!admin)return;const ids=Object.keys(P);const wl=WALLS.find(x=>x.open);$('#wallNow').textContent=wl?'目前主題：'+wl.theme+'（已放 '+Object.keys(wl.px||{}).length+' 格）。開新主題會自動把舊牆收進作品展示館。':'目前沒有開放中的牆。';
+function renderTeach(){$('#teach').classList.toggle('on',admin);if(!admin)return;fillSchForm();const ids=Object.keys(P);const wl=WALLS.find(x=>x.open);$('#wallNow').textContent=wl?'目前主題：'+wl.theme+'（已放 '+Object.keys(wl.px||{}).length+' 格）。開新主題會自動把舊牆收進作品展示館。':'目前沒有開放中的牆。';
  $('#readStat').innerHTML=N.length?N.map(x=>{const un=ids.filter(i=>!(R[i]?.ids||[]).includes(x.id));return'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(x.title)+'</b> — 已讀 '+(ids.length-un.length)+'/'+ids.length+' <button class="chip" data-ndel="'+esc(x.id)+'">撤下</button>'+(un.length?'<div class="sm">未蓋章：'+un.map(i=>esc(P[i].name+'（'+P[i].nick+'）')).join('、')+'</div>':'')+'</div>'}).join(''):'<p class="sm">還沒有公告。</p>';
  $('#pollStat').innerHTML=POLLS.length?POLLS.map(p=>{const vb=new Set(VOTES.filter(v=>v.poll===p.id).map(v=>v.by)),un=ids.filter(i=>!vb.has(i));return'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+esc(p.q)+'</b> — '+vb.size+'/'+ids.length+' 人已投'+(pollOpen(p)?'':'（已結束）')+(un.length&&pollOpen(p)?'<div class="sm">還沒投：'+un.map(i=>esc(P[i].nick)).join('、')+'</div>':'')+'</div>'}).join(''):'<p class="sm">還沒有投票。</p>';
- const rows=Object.entries(PV);$('#contacts').innerHTML=rows.length?'<table><thead><tr><th>姓名</th><th>暱稱</th><th>生日</th><th>手機</th><th>信箱</th><th>LINE</th><th>IG</th><th>FB</th><th>Discord</th><th>緊急聯絡人</th></tr></thead><tbody>'+rows.map(([id,v])=>'<tr><td>'+esc(v.name)+'</td><td>'+esc(P[id]?.nick)+'</td><td>'+esc(v.birth)+'</td><td>'+esc(v.phone)+'</td><td>'+esc(v.email)+'</td><td>'+esc(v.line)+'</td><td>'+esc(v.ig)+'</td><td>'+esc(v.fb)+'</td><td>'+esc(v.dc)+'</td><td>'+esc(v.ec?.name)+'（'+esc(v.ec?.rel)+'）'+esc(v.ec?.phone)+'</td></tr>').join('')+'</tbody></table>':'<p class="sm">還沒有同學登記。</p>'}
+ const rows=Object.entries(PV);$('#contacts').innerHTML=rows.length?'<table><thead><tr><th>姓名</th><th>暱稱</th><th>生日</th><th>手機</th><th>信箱</th><th>畢業學校</th><th>LINE</th><th>IG</th><th>FB</th><th>Discord</th><th>緊急聯絡人</th></tr></thead><tbody>'+rows.map(([id,v])=>'<tr><td>'+esc(v.name)+'</td><td>'+esc(P[id]?.nick)+'</td><td>'+esc(v.birth)+'</td><td>'+esc(v.phone)+'</td><td>'+esc(v.email)+'</td><td>'+esc((v.hs||'')+' '+(v.hsd||''))+'</td><td>'+esc(v.line)+'</td><td>'+esc(v.ig)+'</td><td>'+esc(v.fb)+'</td><td>'+esc(v.dc)+'</td><td>'+esc(v.ec?.name)+'（'+esc(v.ec?.rel)+'）'+esc(v.ec?.phone)+'</td></tr>').join('')+'</tbody></table>':'<p class="sm">還沒有同學登記。</p>'}
 $('#nForm').onsubmit=e=>{e.preventDefault();const f=e.target;w(async()=>{await F.addDoc(F.collection(db,'notices'),{title:$('#nTitle').value.trim(),body:$('#nBody').value.trim(),due:$('#nDue').value,t:Date.now()});f.reset()},'公告貼上去了')};
+$('#schForm').onsubmit=e=>{e.preventDefault();const rows=parseTable($('#schTx').value);const items=$('#lnkTx').value.split(/\r?\n/).map(l=>l.split(/\s*[|｜]\s*/)).filter(x=>x.length>=2&&okUrl(x[1].trim())).map(x=>({t:x[0].trim().slice(0,20),u:x[1].trim()}));
+ w(async()=>{const b=F.writeBatch(db);b.set(F.doc(db,'info','schedule'),{rows:rows.slice(0,20).map(r=>r.slice(0,8).map(c=>c.slice(0,60))).map(r=>({c:r})),note:$('#schNote').value.trim(),t:Date.now()});b.set(F.doc(db,'info','links'),{items,t:Date.now()});await b.commit()},'課表和連結更新了')};
+function fillSchForm(){if(fillSchForm.done||!admin||!INFO_OK)return;fillSchForm.done=1;const sc=(INFO.schedule&&INFO.schedule.rows&&INFO.schedule.rows.length)?INFO.schedule:DEF_SCHED;if(sc&&sc.rows)$('#schTx').value=sc.rows.map(r=>(r.c||r).join('\t')).join('\n');if(sc&&sc.note)$('#schNote').value=sc.note;
+ $('#lnkTx').value=(INFO.links&&INFO.links.items&&INFO.links.items.length?INFO.links.items.map(x=>[x.t,x.u]):DEF_LINKS).map(x=>x[0]+' | '+x[1]).join('\n');}
 $('#wForm2').onsubmit=e=>{e.preventDefault();const th=$('#wTheme').value.trim();if(!th)return;const b=F.writeBatch(db);WALLS.filter(x=>x.open).forEach(x=>b.update(F.doc(db,'walls',x.id),{open:false}));b.set(F.doc(db,'walls','w'+Date.now()),{theme:th,open:true,size:32,px:{},t:Date.now()});w(()=>b.commit(),'新主題牆開好了');e.target.reset()};
-$('#csvBtn').onclick=async()=>{const t=['姓名\t暱稱\t生日\t手機\t信箱\tLINE\tIG\tFB\tDiscord\t緊急聯絡人\t關係\t電話',...Object.entries(PV).map(([id,v])=>[v.name,P[id]?.nick,v.birth,v.phone,v.email,v.line,v.ig,v.fb,v.dc,v.ec?.name,v.ec?.rel,v.ec?.phone].map(x=>String(x??'').replace(/\s+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast('已複製，可貼到試算表')}catch(err){toast('瀏覽器不允許複製')}};
+$('#csvBtn').onclick=async()=>{const t=['姓名\t暱稱\t生日\t手機\t信箱\t畢業學校\t科別\tLINE\tIG\tFB\tDiscord\t緊急聯絡人\t關係\t電話',...Object.entries(PV).map(([id,v])=>[v.name,P[id]?.nick,v.birth,v.phone,v.email,v.hs,v.hsd,v.line,v.ig,v.fb,v.dc,v.ec?.name,v.ec?.rel,v.ec?.phone].map(x=>String(x??'').replace(/\s+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast('已複製，可貼到試算表')}catch(err){toast('瀏覽器不允許複製')}};
 
 // ---------- 隊伍 ----------
 const TEAMS=[{n:'晴空藍隊',c:'#6fa8c8'},{n:'嫩芽綠隊',c:'#9aab3c'},{n:'珊瑚紅隊',c:'#e2735c'},{n:'薰衣草紫隊',c:'#9a84c6'}];
@@ -541,6 +563,8 @@ function gotoItem(g){$('#pDlg').close();const[k,a,z]=g.split(':');
  if(k==='p')openCm.add(a);const zz=k==='n'?'school':z;if(ZONES[zz])go(zz);sub='feed';renderPanel();
  setTimeout(()=>{const el=document.getElementById((k==='n'?'notice-':'post-')+a);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}else toast('這則比較舊，已經不在最近的動態裡了')},400)}
 
+const normHS=x=>String(x||'').replace(/[\s　]/g,'').replace(/臺/g,'台').replace(/^(國立|私立)/,'').replace(/^[^市縣]{2,3}[市縣]立/,'').replace(/^(市立|縣立)/,'').replace(/(高級|職業學校|學校)/g,'');
+const sameHS=(a,b)=>!!(a&&b&&a.hs&&b.hs&&normHS(a.hs)===normHS(b.hs));
 function cleanIG(x){x=String(x||'').trim();const m=x.match(/instagram\.com\/([A-Za-z0-9._]+)/i);if(m)x=m[1];x=x.replace(/^@/,'');return/^[A-Za-z0-9._]{1,30}$/.test(x)?x:''}
 function cleanFB(x){x=String(x||'').trim();if(/^https:\/\/(www\.|m\.)?facebook\.com\/[^\s"'<>]+$/i.test(x))return x.replace(/^https:\/\/(www\.|m\.)?/i,'https://www.');x=x.replace(/^@/,'');return/^[A-Za-z0-9.]{3,50}$/.test(x)?'https://www.facebook.com/'+x:''}
 function socialHTML(p){const a=[];
@@ -564,8 +588,52 @@ function showWho(k){const[kind,pid]=k.split(':'),p=POSTS.find(x=>x.id===pid);if(
 function showPeople(kind){const today=new Date().toDateString();let ids=Object.keys(P).sort((a,b)=>(P[b].seen||0)-(P[a].seen||0));
  if(kind==='today')ids=ids.filter(i=>new Date(P[i].seen||0).toDateString()===today);
  $('#whoTitle').textContent=(kind==='today'?'今天上島的島民':'全部島民')+'（'+ids.length+'）';
- $('#whoBody').innerHTML=ids.length?ids.map(i=>'<button class="lbb" data-whop="'+esc(i)+'"><span class="av" style="width:34px;height:40px">'+svgAv(P[i].av)+'</span><span style="flex:1;text-align:left">'+esc(P[i].nick)+' '+teamTag(i)+'<br><span class="sm">'+esc(ZONES[P[i].zone]?.n||'校園廣場')+' · '+(P[i].seen?ago(P[i].seen)+'上島':'—')+'</span></span><span class="sm">看名片 ›</span></button>').join(''):'<p class="empty">今天還沒有人上島。</p>';
+ $('#whoBody').innerHTML=ids.length?ids.map(i=>'<button class="lbb" data-whop="'+esc(i)+'"><span class="av" style="width:34px;height:40px">'+svgAv(P[i].av)+'</span><span style="flex:1;text-align:left">'+esc(P[i].nick)+' '+teamTag(i)+'<br><span class="sm">'+esc(ZONES[P[i].zone]?.n||'校園廣場')+' · '+(P[i].seen?ago(P[i].seen)+'上島':'—')+(P[i].hs?' · '+esc(P[i].hs):'')+'</span>'+(i!==me&&sameHS(P[i],P[me])?' <span class="tag 揪團">同校</span>':'')+'</span><span class="sm">看名片 ›</span></button>').join(''):'<p class="empty">今天還沒有人上島。</p>';
  $('#whoDlg').showModal()}
+// ---------- 天氣（Open-Meteo，桃園校區） ----------
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=24.97&longitude=121.24&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=3';
+function wxKind(c,day=1){if(c===0)return day?'sun':'moon';if(c<=2)return day?'part':'partn';if(c===3)return'cloud';if(c===45||c===48)return'fog';if(c>=95)return'storm';if((c>=71&&c<=77)||c===85||c===86)return'snow';if(c>=51)return'rain';return'cloud'}
+const WXN={sun:'晴天',moon:'晴朗夜空',part:'晴時多雲',partn:'多雲夜晚',cloud:'陰天',fog:'起霧',rain:'下雨',storm:'雷雨',snow:'下雪'};
+function wxSvg(k){const I='#2b2620',face=(x,y,c='#2b2620')=>'<circle cx="'+(x-4)+'" cy="'+y+'" r="1.6" fill="'+c+'"/><circle cx="'+(x+4)+'" cy="'+y+'" r="1.6" fill="'+c+'"/><path d="M'+(x-3)+' '+(y+4)+'q3 2.5 6 0" stroke="'+c+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+ const cloud=(f='#fff',dx=0,dy=0)=>'<path transform="translate('+dx+' '+dy+')" d="M17 46h30a9 9 0 0 0 0-18 12 12 0 0 0-23-4 9 9 0 0 0-7 22z" fill="'+f+'" stroke="'+I+'" stroke-width="2.5" stroke-linejoin="round"/>';
+ const sun=(x,y,r)=>'<g stroke="#f9a64a" stroke-width="3" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return'<path d="M'+(x+Math.cos(t)*(r+4))+' '+(y+Math.sin(t)*(r+4))+'L'+(x+Math.cos(t)*(r+8))+' '+(y+Math.sin(t)*(r+8))+'"/>'}).join('')+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fdbc42" stroke="'+I+'" stroke-width="2.5"/>';
+ const moon=(x,y)=>'<path d="M'+(x+6)+' '+(y-13)+'a14 14 0 1 0 8 22a11 11 0 1 1-8-22z" fill="#ffe08a" stroke="'+I+'" stroke-width="2.5" stroke-linejoin="round"/>';
+ let s='';
+ switch(k){case'sun':s=sun(32,32,13)+face(32,32);break;
+ case'moon':s=moon(30,32)+'<path d="M24 31q2-2 4 0M32 31q2-2 4 0" stroke="#2b2620" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="50" cy="16" r="1.6" fill="#fff"/><circle cx="54" cy="40" r="1.2" fill="#fff"/>';break;
+ case'part':s=sun(24,22,10)+cloud('#fff',4,6)+face(36,44);break;
+ case'partn':s=moon(18,22)+cloud('#e9edf2',4,6)+face(36,44);break;
+ case'cloud':s=cloud('#fff',0,0)+face(32,38);break;
+ case'fog':s=cloud('#eef1f4',0,-6)+face(32,32)+'<path d="M12 50h40M18 57h30" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>';break;
+ case'rain':s=cloud('#e3eef6',0,-6)+face(32,32)+'<g fill="#4a9fd8" stroke="#2b2620" stroke-width="1.2"><path d="M22 48q-3 5 0 7q3-2 0-7z"/><path d="M33 50q-3 5 0 7q3-2 0-7z"/><path d="M44 48q-3 5 0 7q3-2 0-7z"/></g>';break;
+ case'storm':s=cloud('#b9c1ca',0,-6)+face(32,32)+'<path d="M34 44l-7 10h6l-4 9 11-13h-6l4-6z" fill="#fdbc42" stroke="#2b2620" stroke-width="1.6" stroke-linejoin="round"/>';break;
+ case'snow':s=cloud('#fff',0,-6)+face(32,32)+'<g fill="#a9cfe2" stroke="#2b2620" stroke-width="1"><circle cx="22" cy="52" r="3"/><circle cx="33" cy="56" r="3"/><circle cx="44" cy="52" r="3"/></g>';break}
+ return'<svg viewBox="0 0 64 64" aria-hidden="true">'+s+'</svg>'}
+function wxTip(d){const r=d.precipitation_probability_max[0],mx=d.temperature_2m_max[0],mn=d.temperature_2m_min[0];
+ if(r>=60)return'今天很可能下雨，出門記得帶傘';if(r>=30)return'可能會飄雨，包包放把折傘比較安心';if(mn<=14)return'早晚很冷，多帶一件外套';if(mx>=32)return'今天很熱，記得多補充水分';return'天氣不錯，適合去遊戲運動場揪團'}
+let WX=null;
+async function loadWx(){try{const r=await fetch(WX_URL);if(!r.ok)throw 0;WX=await r.json();const c=WX.current,d=WX.daily;
+ $('#wxBtn').innerHTML=wxSvg(wxKind(c.weather_code,c.is_day))+'<b>'+Math.round(c.temperature_2m)+'°</b><span>'+WXN[wxKind(c.weather_code,c.is_day)]+'<br>降雨 '+d.precipitation_probability_max[0]+'%</span>';$('#wxBtn').hidden=false}catch(e){$('#wxBtn').hidden=true}}
+$('#wxBtn').onclick=()=>{if(!WX)return;const d=WX.daily,lab=['今天','明天','後天'];$('#wxTip').textContent=wxTip(d);
+ $('#wxDays').innerHTML=d.time.map((t,i)=>{const k=wxKind(d.weather_code[i],1),dt=new Date(t+'T00:00');return'<div class="wxd">'+wxSvg(k)+'<b>'+lab[i]+'</b><span class="sm">'+(dt.getMonth()+1)+'/'+dt.getDate()+' · '+WXN[k]+'</span><b>'+Math.round(d.temperature_2m_min[i])+'° – '+Math.round(d.temperature_2m_max[i])+'°</b><span class="sm">降雨 '+d.precipitation_probability_max[i]+'%</span></div>'}).join('');
+ $('#wxDlg').showModal()};
+loadWx();setInterval(loadWx,30*60000);
+
+// ---------- 課表與常用連結（校園廣場） ----------
+let INFO={},INFO_OK=false;
+const DEF_SCHED={rows:[["節次", "一", "二", "三", "四", "五"], ["第2節", "", "遊戲程式設計／電A418", "", "", "進階平面動畫／電A435"], ["第3節", "現代商業導論與學習方法／教A413", "遊戲程式設計／電A418", "遊戲企畫與數值設定／教A436", "服務學習／教A413", "進階平面動畫／電A435"], ["第4節", "現代商業導論與學習方法／教A413", "遊戲程式設計／電A418", "遊戲企畫與數值設定／教A436", "服務學習／教A413", "進階平面動畫／電A435"], ["第5節", "", "進階3D電腦動畫／電A435", "", "角色雕塑／教A440", "體育一／風雨球場"], ["第6節", "", "進階3D電腦動畫／電A435", "", "角色雕塑／教A440", "體育一／風雨球場"], ["第7節", "", "進階3D電腦動畫／電A435／軍訓（選修）／待排教室", "", "角色雕塑／教A440", ""], ["第8節", "", "次世代3D遊戲美術／電A435／軍訓（選修）／待排教室", "", "", ""], ["第9節", "", "次世代3D遊戲美術／電A435", "", "", ""], ["第11節", "", "次世代3D遊戲美術／電A435", "", "", ""]],note:'每格是「課名／教室」；軍訓為選修，教室待排。'};
+const DEF_LINKS=[['北商大首頁','https://www.ntub.edu.tw/'],['數媒系網站','https://dmd.ntub.edu.tw/'],['學生資訊系統','http://ntcbadm1.ntub.edu.tw/'],['班級課表查詢','http://ntcbadm1.ntub.edu.tw/pub/Cur_Class.aspx'],['學習歷程平台','https://bb.ntub.edu.tw/'],['北商大行事曆','http://acad.ntub.edu.tw/p/404-1004-37975.php?Lang=zh-tw']];
+const okUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(u||'');
+function parseTable(t){return String(t||'').trim().split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):l.split(/\s*[,，|｜]\s*/)).map(x=>x.trim()))}
+function schedHTML(){const sc=(INFO.schedule&&INFO.schedule.rows&&INFO.schedule.rows.length)?INFO.schedule:DEF_SCHED,rows=sc&&Array.isArray(sc.rows)?sc.rows.map(r=>Array.isArray(r)?r:(r.c||[])):null,wd=new Date().getDay();
+ let h='<details class="card" open><summary><h3 style="display:inline;font-size:20px">'+esc(CFG.term)+' 數媒大一課表</h3></summary>';
+ if(!rows||rows.length<2)h+='<p class="empty">導師還沒貼上本學期課表'+(admin?'，到頁面最下方的導師後台貼上吧。':'。')+'</p>';
+ else{const head=rows[0],col=head.findIndex(x=>/[一二三四五六日]/.test(x)&&'日一二三四五六'.indexOf((x.match(/[一二三四五六日]/)||[''])[0])===wd);
+  h+='<div class="sched"><table><thead><tr>'+head.map((x,i)=>'<th class="'+(i===col?'tdy':'')+'">'+esc(x)+(i===col?'（今天）':'')+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+head.map((_,i)=>'<td class="'+(i===col?'tdy ':'')+(i&&r[i]?'has':'')+'">'+(i===0||!r[i]?esc(r[i]||''):String(r[i]||'').split('／').map((x,j)=>j%2?'<span class="sm">'+esc(x)+'</span>':'<b class="cn">'+esc(x)+'</b>').join('<br>'))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(sc.note?'<p class="sm">'+esc(sc.note)+'</p>':'')}
+ return h+'</details>'}
+function linksHTML(){const items=(INFO.links&&Array.isArray(INFO.links.items)&&INFO.links.items.length?INFO.links.items.map(x=>[x.t,x.u]):DEF_LINKS).filter(x=>okUrl(x[1]));
+ return'<div class="card"><h3 style="font-size:20px;margin-bottom:8px">常用連結</h3><div class="lnks">'+items.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener"><i>↗</i>'+esc(t)+'</a>').join('')+'</div></div>'}
+
 // ---------- 點擊事件 ----------
 document.addEventListener('click',e=>{if(e.target.id==='wallCv'){placePx(e);return}const th=e.target.closest('[data-th]');if(th&&!e.target.closest('button')){openThread(th.dataset.th);return}
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -634,7 +702,7 @@ function listen(){const q=(c,...x)=>F.query(F.collection(db,c),...x),on=(qq,fn)=
  on(q('posts',ob,F.limit(300)),l=>POSTS=l);on(q('notices',ob),l=>N=l);on(q('reads'),l=>R=Object.fromEntries(l.map(x=>[x.id,x])));
  on(q('wishes',ob,F.limit(200)),l=>W=l);on(q('polls',ob,F.limit(100)),l=>POLLS=l);on(q('votes'),l=>VOTES=l);
  on(q('threads',ob,F.limit(100)),l=>TH=l);on(q('replies',ob,F.limit(800)),l=>RP=l);
- on(q('comments',ob,F.limit(1500)),l=>CM=l);on(q('walls',ob,F.limit(20)),l=>WALLS=l);on(q('colorScores'),l=>CS=l);on(q('chains',ob,F.limit(80)),l=>CH=l);
+ on(q('comments',ob,F.limit(1500)),l=>CM=l);on(q('info'),l=>{INFO=Object.fromEntries(l.map(x=>[x.id,x]));INFO_OK=true});on(q('walls',ob,F.limit(20)),l=>WALLS=l);on(q('colorScores'),l=>CS=l);on(q('chains',ob,F.limit(80)),l=>CH=l);
  unsub.push(F.onSnapshot(F.doc(db,'wallCd',me),s=>{CD=s.exists()?s.data():null;if(sub==='wall'&&!hold)renderPanel()},()=>{}));
  if(admin)on(q('private'),l=>PV=Object.fromEntries(l.map(x=>[x.id,x])))}
 (async()=>{try{const h=location.hash.slice(1);if(ZONES[h])zone=h}catch(e){}
