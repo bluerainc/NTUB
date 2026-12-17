@@ -35,8 +35,10 @@ service cloud.firestore {
     // 動態貼文：本人發、本人或導師刪；別人只能加減自己的拍拍與 +1
     match /posts/{id} {
       allow read: if authed();
-      allow create: if member() && byMe() && short('text', 300);
-      allow update: if member()
+      // 風雲榜（hon 欄位）只有導師能發、能編輯
+      allow create: if member() && byMe() && short('text', 300)
+        && (!('hon' in request.resource.data) || admin());
+      allow update: if admin() || member()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'joins'])
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['likes']) || onlyMeChanged('likes'))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['joins']) || onlyMeChanged('joins'));
