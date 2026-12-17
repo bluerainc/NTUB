@@ -49,6 +49,10 @@ service cloud.firestore {
     match /notices/{id} {
       allow read: if authed();
       allow write: if admin();
+      // 島民只能把自己加進「看過」名單
+      allow update: if member()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        && onlyMeChanged('views');
     }
     // 公告蓋章紀錄：每人一份
     match /reads/{uid} {
