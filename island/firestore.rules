@@ -36,7 +36,7 @@ service cloud.firestore {
     match /posts/{id} {
       allow read: if authed();
       // 風雲榜（hon 欄位）只有導師能發、能編輯
-      allow create: if member() && byMe() && short('text', 300)
+      allow create: if member() && byMe() && short('text', 800)
         && (!('hon' in request.resource.data) || admin());
       allow update: if admin() || member()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'joins', 'views'])
